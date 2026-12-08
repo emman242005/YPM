@@ -95,10 +95,12 @@
       if (!email || !password) return setNote(note, T("msg.enter"), "err");
 
       btn.disabled = true; setNote(note, T("msg.loggingin"));
-      const { error } = await supabaseClient.auth.signInWithPassword({ email, password });
+      const { data, error } = await supabaseClient.auth.signInWithPassword({ email, password });
       btn.disabled = false;
       if (error) return setNote(note, T("msg.wrong"), "err");
-      window.location.href = ROOM_URL;
+      // Dialogue admins go to the admin page
+      const { data: adm } = await supabaseClient.from("dialogue_admins").select("id").eq("id", data.user.id).maybeSingle();
+      window.location.href = adm ? "/dialogue/admin.html" : ROOM_URL;
     });
   }
 

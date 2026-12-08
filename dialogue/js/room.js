@@ -19,6 +19,14 @@ let current = null;     // event whose join window is open
 
 // ---------- Who is logged in? ----------
 async function loadProfile(user) {
+  // 0. Dialogue admin (shows real name + link to the admin panel)
+  const { data: adm } = await supabaseClient.from("dialogue_admins").select("full_name").eq("id", user.id).maybeSingle();
+  if (adm) {
+    const link = document.getElementById("adminLink");
+    if (link) link.hidden = false;
+    return { name: adm.full_name, role: "moderator", country: "Cameroon" };
+  }
+
   // 1. Dialogue account
   let { data } = await supabaseClient.from("dialogue_participants").select("full_name, role, country, child_name").eq("id", user.id).maybeSingle();
   if (data) return { name: data.full_name, role: data.role, country: data.country, child: data.child_name };

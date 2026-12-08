@@ -338,3 +338,6 @@ h2 { font-size: clamp(1.9rem, 3.4vw, 2.7rem); }
 .dash-main[data-view="upcoming"] .card h3,
 .dash-main[data-view="rules"] .card h3 { font-size: 1.5rem; }
 .dash-main[data-view="rules"] .rules { font-size: 1.08rem; gap: .8rem; }
+
+.dash-side nav a.admin-link { color: var(--gold-soft); }
+.dash-side nav a.admin-link[hidden] { display: none; }

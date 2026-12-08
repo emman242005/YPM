@@ -53,6 +53,17 @@ if (loginForm) {
         return;
       }
 
+      const { data: dialogueAdmin } = await supabaseClient
+        .from('dialogue_admins')
+        .select('id')
+        .eq('id', userId)
+        .maybeSingle();
+
+      if (dialogueAdmin) {
+        window.location.href = "/dialogue/admin.html";
+        return;
+      }
+
       const { data: dialogueData } = await supabaseClient
         .from('dialogue_participants')
         .select('id')
