@@ -23,6 +23,10 @@ if (roleParentBtn && roleTeacherBtn) {
     parentForm.classList.add('hidden');
     otpScreen.classList.add('hidden');
   });
+
+  // Open the right form from a link, e.g. signup.html?role=teacher (used by /dialogue)
+  const roleParam = new URLSearchParams(window.location.search).get('role');
+  if (roleParam === 'teacher' || roleParam === 'school') roleTeacherBtn.click();
 }
 
 // Holds form data between Phase 1 (account creation) and Phase 2 (after OTP verified)
