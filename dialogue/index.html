@@ -13,7 +13,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,700&family=Karla:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/dialogue/css/dialogue.css?v=3">
+<link rel="stylesheet" href="/dialogue/css/dialogue.css?v=4">
 </head>
 <body>
 
@@ -22,16 +22,16 @@
   <div class="container nav-inner">
     <a href="#top" class="brand">
       <img src="/dialogue/assets/logo.png" alt="CYPO logo">
-      <span><strong>CYPO</strong> Global Dialogue</span>
+      <span data-i18n="brand"><strong>CYPO</strong> Global Dialogue</span>
     </a>
     <nav class="nav-links" id="navLinks">
-      <a href="#join">Join</a>
-      <a href="#map">Countries</a>
-      <a href="#pillars">Pillars</a>
-      <a href="#dialogues">Live dialogues</a>
-      <a href="#contact">Contact</a>
-      <a href="/dialogue/join.html#login">Log in</a>
-      <a href="/" class="nav-main">← Main site</a>
+      <a href="#join" data-i18n="nav.join">Join</a>
+      <a href="#map" data-i18n="nav.countries">Countries</a>
+      <a href="#pillars" data-i18n="nav.pillars">Pillars</a>
+      <a href="#dialogues" data-i18n="nav.live">Live dialogues</a>
+      <a href="#contact" data-i18n="nav.contact">Contact</a>
+      <a href="/dialogue/join.html#login" data-i18n="nav.login">Log in</a>
+      <a href="/" class="nav-main" data-i18n="nav.main">← Main site</a>
     </nav>
     <button class="nav-toggle" id="navToggle" aria-label="Open menu" aria-expanded="false">
       <span></span><span></span>
@@ -45,24 +45,22 @@
 <section class="hero">
   <div class="container hero-grid">
     <div class="hero-copy">
-      <p class="peace-words" aria-label="Peace in many languages">
-        <span>Peace</span><span>Paix</span><span>Amani</span><span>Paz</span><span lang="ar">سلام</span><span>Frieden</span><span lang="ja">平和</span><span>Udo</span>
-      </p>
-      <h1>One world.<br>Many voices.<br><em>One language of peace.</em></h1>
-      <p class="lead">
+      <div class="peace-words lang-switch" role="group" aria-label="Choose language"><button type="button" data-lang="en" lang="en" title="English" aria-label="English">Peace</button><button type="button" data-lang="fr" lang="fr" title="Français" aria-label="Français">Paix</button><button type="button" data-lang="sw" lang="sw" title="Kiswahili" aria-label="Kiswahili">Amani</button><button type="button" data-lang="es" lang="es" title="Español" aria-label="Español">Paz</button><button type="button" data-lang="ar" lang="ar" title="العربية" aria-label="العربية">سلام</button><button type="button" data-lang="de" lang="de" title="Deutsch" aria-label="Deutsch">Frieden</button><button type="button" data-lang="ja" lang="ja" title="日本語" aria-label="日本語">平和</button><button type="button" data-lang="ig" lang="ig" title="Igbo" aria-label="Igbo">Udo</button></div>
+      <h1 data-i18n="hero.title">One world.<br>Many voices.<br><em>One language of peace.</em></h1>
+      <p class="lead" data-i18n="hero.lead">
         The CYPO Global Dialogue brings children, parents and schools from across the world
         into live conversations about peace, resolving conflict and handling big feelings —
         led from Kumba, Cameroon.
       </p>
       <div class="hero-actions">
-        <a href="#join" class="btn btn-gold">Create a free account</a>
-        <a href="/dialogue/join.html#login" class="btn btn-ghost">Log in</a>
+        <a href="#join" class="btn btn-gold" data-i18n="cta.create">Create a free account</a>
+        <a href="/dialogue/join.html#login" class="btn btn-ghost" data-i18n="nav.login">Log in</a>
       </div>
     </div>
     <figure class="hero-photo">
       <img src="/dialogue/assets/hero-children.jpg" alt="Children waving and smiling together">
       <figcaption>
-        <span class="dot"></span> Hosted from Kumba, South West Region, Cameroon
+        <span class="dot"></span> <span data-i18n="hero.hosted">Hosted from Kumba, South West Region, Cameroon</span>
       </figcaption>
     </figure>
   </div>
@@ -72,9 +70,9 @@
 <section class="join" id="join">
   <div class="container join-grid">
     <div class="join-intro">
-      <span class="eyebrow eyebrow-light">Join the Global Dialogue</span>
-      <h2>Bring your family, your class or your school to the table.</h2>
-      <p>
+      <span class="eyebrow eyebrow-light" data-i18n="join.eyebrow">Join the Global Dialogue</span>
+      <h2 data-i18n="join.title">Bring your family, your class or your school to the table.</h2>
+      <p data-i18n="join.lead">
         Create a free account in one minute. Whenever a dialogue is live, log in and press
         <strong>Join live dialogue</strong>. That's it.
       </p>
@@ -84,8 +82,8 @@
             <svg viewBox="0 0 24 24"><path d="M10 17l5-5-5-5v3H3v4h7v3Zm9-14h-7v2h7v14h-7v2h7a2 2 0 0 0 2-2V5a2 2 0 0 0-2-2Z"/></svg>
           </span>
           <span>
-            <strong>Already have an account?</strong>
-            <small>Log in to your dialogue page</small>
+            <strong data-i18n="join.haveacc">Already have an account?</strong>
+            <small data-i18n="join.haveacc.sub">Log in to your dialogue page</small>
           </span>
           <span class="rc-arrow">→</span>
         </a>
@@ -94,8 +92,8 @@
             <svg viewBox="0 0 24 24"><path d="M12 3 1 9l11 6 9-4.9V17h2V9L12 3Zm-6.5 9.2V16c0 1.9 2.9 4 6.5 4s6.5-2.1 6.5-4v-3.8L12 15.8l-6.5-3.6Z"/></svg>
           </span>
           <span>
-            <strong>Enrol in CYPO programmes (Kumba)</strong>
-            <small>Full parent &amp; school registration</small>
+            <strong data-i18n="join.enrol">Enrol in CYPO programmes (Kumba)</strong>
+            <small data-i18n="join.enrol.sub">Full parent &amp; school registration</small>
           </span>
           <span class="rc-arrow">→</span>
         </a>
@@ -103,47 +101,47 @@
     </div>
 
     <form class="join-form" id="signupForm" novalidate>
-      <h3>Create your free account</h3>
-      <p class="form-sub">For parents, guardians, teachers and schools. Children join with their adult.</p>
+      <h3 data-i18n="form.title">Create your free account</h3>
+      <p class="form-sub" data-i18n="form.sub">For parents, guardians, teachers and schools. Children join with their adult.</p>
       <div class="alreadyin" id="alreadyIn" hidden>
-        You're already logged in. <a href="/dialogue/room.html">Go to your dialogue page →</a>
+        <span data-i18n="form.alreadyin">You're already logged in.</span> <a href="/dialogue/room.html" data-i18n="form.already">Go to your dialogue page →</a>
       </div>
       <div class="field">
-        <label for="sName">Your full name</label>
+        <label for="sName" data-i18n="form.name">Your full name</label>
         <input id="sName" name="full_name" type="text" autocomplete="name" required>
       </div>
       <div class="field-row">
         <div class="field">
-          <label for="sEmail">Email</label>
+          <label for="sEmail" data-i18n="form.email">Email</label>
           <input id="sEmail" name="email" type="email" autocomplete="email" required>
         </div>
         <div class="field">
-          <label for="sPass">Password</label>
+          <label for="sPass" data-i18n="form.password">Password</label>
           <input id="sPass" name="password" type="password" autocomplete="new-password" minlength="6" required>
         </div>
       </div>
       <div class="field-row">
         <div class="field">
-          <label for="sCountry">Country</label>
+          <label for="sCountry" data-i18n="form.country">Country</label>
           <input id="sCountry" name="country" type="text" autocomplete="country-name" required>
         </div>
         <div class="field">
-          <label for="sRole">I am a…</label>
+          <label for="sRole" data-i18n="form.role">I am a…</label>
           <select id="sRole" name="role" required>
-            <option value="">Choose one</option>
-            <option value="parent">Parent / guardian</option>
-            <option value="teacher">Teacher</option>
-            <option value="school">School</option>
-            <option value="youth-leader">Youth leader</option>
-            <option value="other">Other</option>
+            <option value="" data-i18n="form.choose">Choose one</option>
+            <option value="parent" data-i18n="role.parent">Parent / guardian</option>
+            <option value="teacher" data-i18n="role.teacher">Teacher</option>
+            <option value="school" data-i18n="role.school">School</option>
+            <option value="youth-leader" data-i18n="role.youth">Youth leader</option>
+            <option value="other" data-i18n="role.other">Other</option>
           </select>
         </div>
       </div>
       <label class="check">
         <input type="checkbox" name="agree">
-        <span>I am an adult. An adult will stay with any child during dialogues, and we will not record or screenshot sessions.</span>
+        <span data-i18n="form.agree">I am an adult. An adult will stay with any child during dialogues, and we will not record or screenshot sessions.</span>
       </label>
-      <button type="submit" class="btn btn-navy btn-block">Create my account</button>
+      <button type="submit" class="btn btn-navy btn-block" data-i18n="form.submit">Create my account</button>
       <p class="form-note" id="signupNote" role="status" aria-live="polite"></p>
     </form>
   </div>
@@ -153,16 +151,16 @@
 <section class="how">
   <div class="container">
     <div class="section-head">
-      <span class="eyebrow">How a child joins</span>
-      <h2>From sign-up to the dialogue room in four steps</h2>
+      <span class="eyebrow" data-i18n="how.eyebrow">How a child joins</span>
+      <h2 data-i18n="how.title">From sign-up to the dialogue room in four steps</h2>
     </div>
     <ol class="how-steps how-4">
-      <li><span>1</span><strong>Create an account</strong><p>A parent, teacher or school signs up for free. It takes one minute.</p></li>
-      <li><span>2</span><strong>Log in</strong><p>On the day of a dialogue, log in to your CYPO dialogue page.</p></li>
-      <li><span>3</span><strong>Press Join</strong><p>The Join button opens 15 minutes before the dialogue starts.</p></li>
-      <li><span>4</span><strong>Talk peace</strong><p>The moderated Peace Dialogue Room opens inside the portal. No other app needed.</p></li>
+      <li><span>1</span><strong data-i18n="how.1">Create an account</strong><p data-i18n="how.1p">A parent, teacher or school signs up for free. It takes one minute.</p></li>
+      <li><span>2</span><strong data-i18n="nav.login">Log in</strong><p data-i18n="how.2p">On the day of a dialogue, log in to your CYPO dialogue page.</p></li>
+      <li><span>3</span><strong data-i18n="how.3">Press Join</strong><p data-i18n="how.3p">The Join button opens 15 minutes before the dialogue starts.</p></li>
+      <li><span>4</span><strong data-i18n="how.4">Talk peace</strong><p data-i18n="how.4p">The moderated Peace Dialogue Room opens inside the portal. No other app needed.</p></li>
     </ol>
-    <p class="how-note">Every dialogue is moderated by adults. Only logged-in participants can enter, and recording is not allowed.</p>
+    <p class="how-note" data-i18n="how.note">Every dialogue is moderated by adults. Only logged-in participants can enter, and recording is not allowed.</p>
   </div>
 </section>
 
@@ -170,22 +168,22 @@
 <section class="map-section" id="map">
   <div class="container">
     <div class="section-head">
-      <span class="eyebrow">Where the dialogue reaches</span>
-      <h2>Participating countries</h2>
-      <p>Every highlighted country has families or schools taking part in the Global Dialogue.</p>
+      <span class="eyebrow" data-i18n="map.eyebrow">Where the dialogue reaches</span>
+      <h2 data-i18n="map.title">Participating countries</h2>
+      <p data-i18n="map.lead">Every highlighted country has families or schools taking part in the Global Dialogue.</p>
     </div>
     <div class="map-card">
       <div class="map-stats">
         <div><strong id="statCountries">–</strong><span id="statLabel">countries taking part</span></div>
         <div class="legend">
-          <span><i class="sw sw-host"></i>Host country</span>
-          <span><i class="sw sw-part"></i>Participating</span>
+          <span><i class="sw sw-host"></i><span data-i18n="map.host">Host country</span></span>
+          <span><i class="sw sw-part"></i><span data-i18n="map.part">Participating</span></span>
         </div>
       </div>
       <div class="map-wrap" id="mapWrap">
         <svg id="worldMap" role="img" aria-label="World map of participating countries"></svg>
         <div class="map-tip" id="mapTip" hidden></div>
-        <p class="map-loading" id="mapLoading">Loading map…</p>
+        <p class="map-loading" id="mapLoading" data-i18n="map.loading">Loading map…</p>
       </div>
       <ul class="country-chips" id="countryList" aria-label="Participating countries"></ul>
     </div>
@@ -196,33 +194,33 @@
 <section class="pillars" id="pillars">
   <div class="container">
     <div class="section-head">
-      <span class="eyebrow">What we talk about</span>
-      <h2>The three pillars</h2>
-      <p>Every dialogue is built around one of the three habits CYPO plants in children from early childhood.</p>
+      <span class="eyebrow" data-i18n="pil.eyebrow">What we talk about</span>
+      <h2 data-i18n="pil.title">The three pillars</h2>
+      <p data-i18n="pil.lead">Every dialogue is built around one of the three habits CYPO plants in children from early childhood.</p>
     </div>
     <div class="pillar-grid">
       <article class="pillar">
         <img src="/dialogue/assets/pillar-peace.jpg" alt="Children holding hands in a circle outdoors" loading="lazy">
         <div class="pillar-body">
           <span class="pillar-num">01</span>
-          <h3>Peace</h3>
-          <p>Growing lifelong values of empathy, respect and kindness, so children see themselves as everyday peacemakers at home, at school and in their community.</p>
+          <h3 data-i18n="pil.peace">Peace</h3>
+          <p data-i18n="pil.peace.p">Growing lifelong values of empathy, respect and kindness, so children see themselves as everyday peacemakers at home, at school and in their community.</p>
         </div>
       </article>
       <article class="pillar">
         <img src="/dialogue/assets/pillar-conflict.jpg" alt="Children walking together with arms around each other" loading="lazy">
         <div class="pillar-body">
           <span class="pillar-num">02</span>
-          <h3>Conflict Resolution</h3>
-          <p>Practical, non-violent ways to handle disagreements: listening, talking it through, finding fair solutions and repairing friendships.</p>
+          <h3 data-i18n="pil.conflict">Conflict Resolution</h3>
+          <p data-i18n="pil.conflict.p">Practical, non-violent ways to handle disagreements: listening, talking it through, finding fair solutions and repairing friendships.</p>
         </div>
       </article>
       <article class="pillar">
         <img src="/dialogue/assets/pillar-emotion.jpg" alt="A teacher with children in a classroom peace corner" loading="lazy">
         <div class="pillar-body">
           <span class="pillar-num">03</span>
-          <h3>Emotional Regulation</h3>
-          <p>Naming feelings, calming down and recovering from hard experiences, with psycho-social support for children affected by conflict and trauma.</p>
+          <h3 data-i18n="pil.emotion">Emotional Regulation</h3>
+          <p data-i18n="pil.emotion.p">Naming feelings, calming down and recovering from hard experiences, with psycho-social support for children affected by conflict and trauma.</p>
         </div>
       </article>
     </div>
@@ -233,12 +231,12 @@
 <section class="dialogues" id="dialogues">
   <div class="container">
     <div class="section-head">
-      <span class="eyebrow">Upcoming live dialogues</span>
-      <h2>Save your seat</h2>
-      <p>Times are shown in <strong id="tzLabel">your local time</strong>, with Cameroon time (WAT) alongside. Registered children join from inside the portal.</p>
+      <span class="eyebrow" data-i18n="ev.eyebrow">Upcoming live dialogues</span>
+      <h2 data-i18n="ev.title">Save your seat</h2>
+      <p data-i18n="ev.lead">Times are shown in <strong id="tzLabel">your local time</strong>, with Cameroon time (WAT) alongside. Registered children join from inside the portal.</p>
     </div>
     <div class="event-list" id="eventList">
-      <p class="event-empty">Loading upcoming dialogues…</p>
+      <p class="event-empty" data-i18n="ev.loading">Loading upcoming dialogues…</p>
     </div>
   </div>
 </section>
@@ -250,9 +248,9 @@
       <img src="/dialogue/assets/cypo-team.jpg" alt="CYPO leadership team" loading="lazy">
     </figure>
     <div class="identity-copy">
-      <span class="eyebrow">Who we are</span>
+      <span class="eyebrow" data-i18n="id.eyebrow">Who we are</span>
       <h2>Cameroon Young Peacemakers Organization</h2>
-      <p>
+      <p data-i18n="id.p">
         CYPO promotes peace education from early childhood, fostering lifelong values of peace,
         empathy, respect and non-violent conflict resolution. Through child-centred education,
         emotional well-being and community engagement, we help children, families and communities
@@ -261,7 +259,7 @@
       <ul class="contact-list">
         <li>
           <span class="ci" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7Zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5Z"/></svg></span>
-          <span>Kumba, Meme Division<br>South West Region, Republic of Cameroon</span>
+          <span data-i18n="id.address">Kumba, Meme Division<br>South West Region, Republic of Cameroon</span>
         </li>
         <li>
           <span class="ci" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 5h18v14H3V5Zm2 2v.5l7 4.5 7-4.5V7H5Zm14 2.9-7 4.5-7-4.5V17h14V9.9Z"/></svg></span>
@@ -290,7 +288,7 @@
 
 <footer class="footer">
   <div class="container footer-inner">
-    <p>&copy; <span id="year">2026</span> Cameroon Young Peacemakers Organization (CYPO). Kumba, Cameroon.</p>
+    <p>&copy; <span id="year">2026</span> <span data-i18n="footer">Cameroon Young Peacemakers Organization (CYPO). Kumba, Cameroon.</span></p>
     <a href="/">youngpeacemakers.com</a>
   </div>
 </footer>
@@ -299,8 +297,9 @@
 <script src="https://cdn.jsdelivr.net/npm/d3-array@3"></script>
 <script src="https://cdn.jsdelivr.net/npm/d3-geo@3"></script>
 <script src="https://cdn.jsdelivr.net/npm/topojson-client@3"></script>
+<script src="/dialogue/js/i18n.js?v=1"></script>
 <script src="/js/supabase-config.js"></script>
-<script src="/dialogue/js/dialogue.js?v=3"></script>
-<script src="/dialogue/js/account.js?v=1"></script>
+<script src="/dialogue/js/dialogue.js?v=4"></script>
+<script src="/dialogue/js/account.js?v=2"></script>
 </body>
 </html>

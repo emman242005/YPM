@@ -9,7 +9,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,700&family=Karla:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/dialogue/css/dialogue.css?v=3">
+<link rel="stylesheet" href="/dialogue/css/dialogue.css?v=4">
 </head>
 <body class="auth-page">
 
@@ -17,104 +17,105 @@
   <div class="container nav-inner">
     <a href="/dialogue/" class="brand">
       <img src="/dialogue/assets/logo.png" alt="CYPO logo">
-      <span><strong>CYPO</strong> Global Dialogue</span>
+      <span data-i18n="brand"><strong>CYPO</strong> Global Dialogue</span>
     </a>
-    <a href="/dialogue/" class="nav-main">← Back</a>
+    <div class="nav-tools"><select class="lang-select" aria-label="Language"></select><a href="/dialogue/" class="nav-main" data-i18n="nav.back">← Back</a></div>
   </div>
 </header>
 
 <main class="auth-wrap">
   <div class="auth-side">
-    <span class="eyebrow eyebrow-light">Join the Global Dialogue</span>
-    <h1>One account. Every live dialogue.</h1>
-    <p>Create a free account once. Whenever a dialogue is live, log in and press <strong>Join live dialogue</strong>. No codes, no waiting.</p>
+    <span class="eyebrow eyebrow-light" data-i18n="join.eyebrow">Join the Global Dialogue</span>
+    <h1 data-i18n="auth.title">One account. Every live dialogue.</h1>
+    <p data-i18n="auth.lead">Create a free account once. Whenever a dialogue is live, log in and press <strong>Join live dialogue</strong>. No codes, no waiting.</p>
     <ul class="auth-points">
-      <li>Free for families, teachers and schools worldwide</li>
-      <li>Every session is moderated by CYPO adults</li>
-      <li>Times shown in your own time zone</li>
+      <li data-i18n="auth.p1">Free for families, teachers and schools worldwide</li>
+      <li data-i18n="auth.p2">Every session is moderated by CYPO adults</li>
+      <li data-i18n="auth.p3">Times shown in your own time zone</li>
     </ul>
   </div>
 
   <div class="auth-card">
     <div class="alreadyin" id="alreadyIn" hidden>
-      You're already logged in. <a href="/dialogue/room.html">Go to your dialogue page →</a>
+      <span data-i18n="form.alreadyin">You're already logged in.</span> <a href="/dialogue/room.html" data-i18n="form.already">Go to your dialogue page →</a>
     </div>
 
     <div class="tabs" role="tablist">
-      <button type="button" role="tab" data-tab="signup" aria-selected="true">Create account</button>
-      <button type="button" role="tab" data-tab="login" aria-selected="false">Log in</button>
+      <button type="button" role="tab" data-tab="signup" aria-selected="true" data-i18n="auth.tab.create">Create account</button>
+      <button type="button" role="tab" data-tab="login" aria-selected="false" data-i18n="nav.login">Log in</button>
     </div>
 
     <!-- CREATE ACCOUNT -->
     <form id="signupForm" data-panel="signup" novalidate>
       <div class="field">
-        <label for="sName">Your full name</label>
+        <label for="sName" data-i18n="form.name">Your full name</label>
         <input id="sName" name="full_name" type="text" autocomplete="name" required>
       </div>
       <div class="field-row">
         <div class="field">
-          <label for="sEmail">Email</label>
+          <label for="sEmail" data-i18n="form.email">Email</label>
           <input id="sEmail" name="email" type="email" autocomplete="email" required>
         </div>
         <div class="field">
-          <label for="sPass">Password</label>
+          <label for="sPass" data-i18n="form.password">Password</label>
           <input id="sPass" name="password" type="password" autocomplete="new-password" minlength="6" required>
         </div>
       </div>
       <div class="field-row">
         <div class="field">
-          <label for="sCountry">Country</label>
+          <label for="sCountry" data-i18n="form.country">Country</label>
           <input id="sCountry" name="country" type="text" autocomplete="country-name" required>
         </div>
         <div class="field">
-          <label for="sRole">I am a…</label>
+          <label for="sRole" data-i18n="form.role">I am a…</label>
           <select id="sRole" name="role" required>
-            <option value="">Choose one</option>
-            <option value="parent">Parent / guardian</option>
-            <option value="teacher">Teacher</option>
-            <option value="school">School</option>
-            <option value="youth-leader">Youth leader</option>
-            <option value="other">Other</option>
+            <option value="" data-i18n="form.choose">Choose one</option>
+            <option value="parent" data-i18n="role.parent">Parent / guardian</option>
+            <option value="teacher" data-i18n="role.teacher">Teacher</option>
+            <option value="school" data-i18n="role.school">School</option>
+            <option value="youth-leader" data-i18n="role.youth">Youth leader</option>
+            <option value="other" data-i18n="role.other">Other</option>
           </select>
         </div>
       </div>
       <div class="field-row">
         <div class="field">
-          <label for="sChild">Child's first name <span class="opt">(optional)</span></label>
+          <label for="sChild" data-i18n="form.childname">Child's first name <span class="opt">(optional)</span></label>
           <input id="sChild" name="child_name" type="text">
         </div>
         <div class="field field-sm">
-          <label for="sAge">Child's age <span class="opt">(optional)</span></label>
+          <label for="sAge" data-i18n="form.childage">Child's age <span class="opt">(optional)</span></label>
           <input id="sAge" name="child_age" type="number" min="2" max="18" inputmode="numeric">
         </div>
       </div>
       <label class="check">
         <input type="checkbox" name="agree">
-        <span>I am an adult (parent, guardian, teacher or leader). An adult will stay with any child during dialogues, and we will not record or screenshot sessions.</span>
+        <span data-i18n="form.agree.long">I am an adult (parent, guardian, teacher or leader). An adult will stay with any child during dialogues, and we will not record or screenshot sessions.</span>
       </label>
-      <button type="submit" class="btn btn-navy btn-block">Create my account</button>
+      <button type="submit" class="btn btn-navy btn-block" data-i18n="form.submit">Create my account</button>
       <p class="form-note" id="signupNote" role="status" aria-live="polite"></p>
     </form>
 
     <!-- LOG IN -->
     <form id="dLoginForm" data-panel="login" hidden novalidate>
       <div class="field">
-        <label for="lEmail">Email</label>
+        <label for="lEmail" data-i18n="form.email">Email</label>
         <input id="lEmail" name="email" type="email" autocomplete="email" required>
       </div>
       <div class="field">
-        <label for="lPass">Password</label>
+        <label for="lPass" data-i18n="form.password">Password</label>
         <input id="lPass" name="password" type="password" autocomplete="current-password" required>
       </div>
-      <button type="submit" class="btn btn-navy btn-block">Log in</button>
+      <button type="submit" class="btn btn-navy btn-block" data-i18n="nav.login">Log in</button>
       <p class="form-note" id="loginNote" role="status" aria-live="polite"></p>
-      <p class="form-hint">Already enrolled with CYPO in Kumba? Use the same email and password.</p>
+      <p class="form-hint" data-i18n="auth.hint">Already enrolled with CYPO in Kumba? Use the same email and password.</p>
     </form>
   </div>
 </main>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="/dialogue/js/i18n.js?v=1"></script>
 <script src="/js/supabase-config.js"></script>
-<script src="/dialogue/js/account.js?v=1"></script>
+<script src="/dialogue/js/account.js?v=2"></script>
 </body>
 </html>

@@ -6,6 +6,7 @@
 (function () {
   const ROOM_URL = "/dialogue/room.html";
   const $ = (id) => document.getElementById(id);
+  const T = (k) => (window.CYPO_I18N ? window.CYPO_I18N.t(k) : k);
 
   function setNote(el, msg, kind) {
     if (!el) return;
@@ -49,9 +50,9 @@
       bad = markInvalid(f, "role", !v.role) || bad;
       if (f.child_age) bad = markInvalid(f, "child_age", v.child_age !== null && (v.child_age < 2 || v.child_age > 18)) || bad;
       bad = markInvalid(f, "agree", !f.agree.checked) || bad;
-      if (bad) return setNote(note, "Please check the highlighted fields (password: at least 6 characters).", "err");
+      if (bad) return setNote(note, T("msg.check"), "err");
 
-      btn.disabled = true; setNote(note, "Creating your account…");
+      btn.disabled = true; setNote(note, T("msg.creating"));
       const profile = { full_name: v.full_name, country: v.country, role: v.role, child_name: v.child_name || null, child_age: v.child_age };
 
       const { data, error } = await supabaseClient.auth.signUp({
@@ -63,8 +64,8 @@
       if (error) {
         btn.disabled = false;
         const msg = /already registered|already exists/i.test(error.message)
-          ? "This email already has an account. Use Log in instead."
-          : "Could not create the account: " + error.message;
+          ? T("msg.exists")
+          : T("msg.failed") + " " + error.message;
         return setNote(note, msg, "err");
       }
 
@@ -73,14 +74,14 @@
         const { error: insErr } = await supabaseClient.from("dialogue_participants")
           .insert({ id: data.user.id, email: v.email, ...profile });
         if (insErr && insErr.code !== "23505") console.error(insErr); // 23505 = row already exists
-        setNote(note, "Account created! Taking you to your dialogue page…", "ok");
+        setNote(note, T("msg.created"), "ok");
         window.location.href = ROOM_URL;
         return;
       }
 
       // Confirmation still switched on in Supabase (setting not changed yet)
       btn.disabled = false;
-      setNote(note, "Account created. Please confirm your email, then log in.", "ok");
+      setNote(note, T("msg.confirm"), "ok");
     });
   }
 
@@ -91,12 +92,12 @@
       e.preventDefault();
       const f = loginForm, note = $("loginNote"), btn = f.querySelector("button[type=submit]");
       const email = f.email.value.trim().toLowerCase(), password = f.password.value;
-      if (!email || !password) return setNote(note, "Enter your email and password.", "err");
+      if (!email || !password) return setNote(note, T("msg.enter"), "err");
 
-      btn.disabled = true; setNote(note, "Logging in…");
+      btn.disabled = true; setNote(note, T("msg.loggingin"));
       const { error } = await supabaseClient.auth.signInWithPassword({ email, password });
       btn.disabled = false;
-      if (error) return setNote(note, "Wrong email or password.", "err");
+      if (error) return setNote(note, T("msg.wrong"), "err");
       window.location.href = ROOM_URL;
     });
   }

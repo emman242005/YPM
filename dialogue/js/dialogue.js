@@ -12,6 +12,9 @@ let db = null;
 try { db = supabaseClient; } catch (e) { console.warn("Supabase unavailable", e); }
 
 const $ = (id) => document.getElementById(id);
+const T = (k) => (window.CYPO_I18N ? window.CYPO_I18N.t(k) : k);
+const LOC = () => (window.CYPO_I18N ? window.CYPO_I18N.locale : undefined);
+const countryName = (n) => { const k = "country." + n, v = T(k); return v === k ? n : v; };
 const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 
 // ---------- Nav ----------
@@ -49,7 +52,7 @@ async function drawMap(countries) {
     for (const f of features) {
       const c = byCode.get(String(f.id).padStart(3, "0"));
       const cls = c ? (c.status === "host" ? "land host" : "land part") : "land";
-      html += `<path class="${cls}" d="${path(f)}" ${c ? `data-name="${esc(c.name)}${c.status === "host" ? " · Host country" : ""}"` : ""}></path>`;
+      html += `<path class="${cls}" d="${path(f)}" ${c ? `data-country="${esc(c.name)}" data-host="${c.status === "host" ? 1 : 0}"` : ""}></path>`;
       if (c && c.status === "host") hostCentroid = path.centroid(f);
     }
     if (hostCentroid) {
@@ -60,8 +63,9 @@ async function drawMap(countries) {
     $("mapLoading").remove();
 
     svg.addEventListener("mousemove", (e) => {
-      const name = e.target.dataset && e.target.dataset.name;
-      if (!name) { tip.hidden = true; return; }
+      const ds = e.target.dataset || {};
+      if (!ds.country) { tip.hidden = true; return; }
+      const name = countryName(ds.country) + (ds.host === "1" ? " · " + T("map.host") : "");
       const box = wrap.getBoundingClientRect();
       tip.textContent = name;
       tip.style.left = e.clientX - box.left + "px";
@@ -71,64 +75,72 @@ async function drawMap(countries) {
     svg.addEventListener("mouseleave", () => (tip.hidden = true));
   } catch (err) {
     console.error(err);
-    $("mapLoading").textContent = "The map could not load. Participating countries are listed below.";
+    $("mapLoading").textContent = T("map.error");
   }
 }
 
 function renderCountryList(countries) {
   $("statCountries").textContent = countries.length;
-  $("statLabel").textContent = countries.length === 1 ? "country taking part" : "countries taking part";
+  $("statLabel").textContent = T(countries.length === 1 ? "map.count.one" : "map.count.many");
   const sorted = [...countries].sort((a, b) => (a.status === "host" ? -1 : b.status === "host" ? 1 : a.name.localeCompare(b.name)));
   $("countryList").innerHTML =
-    sorted.map((c) => `<li class="${c.status === "host" ? "host" : ""}">${esc(c.name)}${c.status === "host" ? " · Host" : ""}</li>`).join("") +
-    `<li class="invite"><a href="#join">+ Bring your country</a></li>`;
+    sorted.map((c) => `<li class="${c.status === "host" ? "host" : ""}">${esc(countryName(c.name))}${c.status === "host" ? " · " + T("map.hostTag") : ""}</li>`).join("") +
+    `<li class="invite"><a href="#join">${T("map.bring")}</a></li>`;
 }
 
 // ---------- Upcoming dialogues ----------
-const PILLARS = { "peace": "Peace", "conflict-resolution": "Conflict Resolution", "emotional-regulation": "Emotional Regulation" };
+let EVENTS = [];
+let COUNTRIES = [];
 
-async function loadEvents() {
+async function fetchEvents() {
+  if (!db) return [];
+  const { data, error } = await db.from("dialogue_events")
+    .select("id, title, description, pillar, starts_at, duration_min")
+    .gte("starts_at", new Date().toISOString())
+    .order("starts_at").limit(6);
+  return !error && data ? data : [];
+}
+
+function renderEvents() {
   const list = $("eventList");
   const tz = Intl.DateTimeFormat().resolvedOptions().timeZone;
-  $("tzLabel").textContent = `your local time (${tz.replace(/_/g, " ")})`;
+  const tzEl = $("tzLabel");
+  if (tzEl) tzEl.textContent = `${T("ev.tz")} (${tz.replace(/_/g, " ")})`;
 
-  let events = [];
-  if (db) {
-    const { data, error } = await db.from("dialogue_events")
-      .select("id, title, description, pillar, starts_at, duration_min")
-      .gte("starts_at", new Date().toISOString())
-      .order("starts_at").limit(6);
-    if (!error && data) events = data;
-  }
-
-  if (!events.length) {
-    list.innerHTML = `<p class="event-empty">No live dialogues are scheduled yet. <a href="#join">Create a free account</a> and it will appear on your dialogue page as soon as it is announced.</p>`;
+  if (!EVENTS.length) {
+    list.innerHTML = `<p class="event-empty">${T("ev.empty")}</p>`;
     return;
   }
+  const local = (d, o) => new Intl.DateTimeFormat(LOC(), o).format(d);
+  const wat = (d) => new Intl.DateTimeFormat(LOC(), { hour: "2-digit", minute: "2-digit", timeZone: "Africa/Douala" }).format(d);
 
-  const local = (d, o) => new Intl.DateTimeFormat(undefined, o).format(d);
-  const wat = (d) => new Intl.DateTimeFormat("en-GB", { hour: "2-digit", minute: "2-digit", timeZone: "Africa/Douala" }).format(d);
-
-  list.innerHTML = events.map((ev) => {
+  list.innerHTML = EVENTS.map((ev) => {
     const d = new Date(ev.starts_at);
     return `
       <article class="event">
         <div class="event-date"><small>${local(d, { month: "short" })}</small><b>${local(d, { day: "numeric" })}</b></div>
         <div>
-          ${ev.pillar ? `<span class="event-tag">${PILLARS[ev.pillar] || ""}</span>` : ""}
+          ${ev.pillar ? `<span class="event-tag">${T("pillar." + ev.pillar)}</span>` : ""}
           <h3>${esc(ev.title)}</h3>
-          <p class="event-meta">${local(d, { weekday: "long", hour: "2-digit", minute: "2-digit" })} your time · ${wat(d)} Cameroon time${ev.duration_min ? ` · ${ev.duration_min} min` : ""}</p>
+          <p class="event-meta">${local(d, { weekday: "long", hour: "2-digit", minute: "2-digit" })} ${T("ev.yourtime")} · ${wat(d)} ${T("ev.camtime")}${ev.duration_min ? ` · ${ev.duration_min} ${T("ev.min")}` : ""}</p>
           ${ev.description ? `<p class="event-meta">${esc(ev.description)}</p>` : ""}
         </div>
-        <a class="btn btn-navy" href="${PORTAL_LOGIN}">Log in to join</a>
+        <a class="btn btn-navy" href="${PORTAL_LOGIN}">${T("ev.login")}</a>
       </article>`;
   }).join("");
 }
 
 // ---------- Boot ----------
 (async () => {
-  const countries = await loadCountries();
-  renderCountryList(countries);
-  drawMap(countries);
-  loadEvents();
+  COUNTRIES = await loadCountries();
+  renderCountryList(COUNTRIES);
+  drawMap(COUNTRIES);
+  EVENTS = await fetchEvents();
+  renderEvents();
 })();
+
+// Re-draw text made by this script when the language changes
+document.addEventListener("cypo:lang", () => {
+  if (COUNTRIES.length) renderCountryList(COUNTRIES);
+  renderEvents();
+});

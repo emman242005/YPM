@@ -4,12 +4,14 @@
 // ==========================================================================
 const JOIN_OPENS_MIN = 15;     // Join button opens this many minutes before start
 const DEFAULT_DURATION = 60;   // minutes, if the event has none
-const PILLARS = { "peace": "Peace", "conflict-resolution": "Conflict Resolution", "emotional-regulation": "Emotional Regulation" };
+const T = (k) => (window.CYPO_I18N ? window.CYPO_I18N.t(k) : k);
+const LOC = () => (window.CYPO_I18N ? window.CYPO_I18N.locale : undefined);
+const pillarName = (p) => T("pillar." + p);
 
 const $ = (id) => document.getElementById(id);
 const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
-const fmt = (d, o) => new Intl.DateTimeFormat(undefined, o).format(d);
-const wat = (d) => new Intl.DateTimeFormat("en-GB", { hour: "2-digit", minute: "2-digit", timeZone: "Africa/Douala" }).format(d);
+const fmt = (d, o) => new Intl.DateTimeFormat(LOC(), o).format(d);
+const wat = (d) => new Intl.DateTimeFormat(LOC(), { hour: "2-digit", minute: "2-digit", timeZone: "Africa/Douala" }).format(d);
 
 let me = null;          // { name, role, country }
 let events = [];
@@ -63,19 +65,19 @@ function render() {
   $("soonBadge").hidden = !!current || !next;
 
   if (!next) {
-    $("liveTitle").textContent = "No dialogue right now";
-    $("liveMeta").textContent = "When a dialogue is scheduled, it will appear here. The Join button opens 15 minutes before the start.";
-    btn.disabled = true; btn.textContent = "▶ Join live dialogue";
+    $("liveTitle").textContent = T("dash.none");
+    $("liveMeta").textContent = T("dash.none.p");
+    btn.disabled = true; btn.textContent = T("dash.join");
   } else {
-    const pillar = next.pillar ? PILLARS[next.pillar] + " · " : "";
+    const pillar = next.pillar ? pillarName(next.pillar) + " · " : "";
     $("liveTitle").textContent = next.title;
     if (current) {
       const started = now >= next.start;
-      $("liveMeta").textContent = `${pillar}${started ? "Started" : "Starts"} ${fmt(next.start, { hour: "2-digit", minute: "2-digit" })} your time (${wat(next.start)} Cameroon time) · Moderated by CYPO`;
-      btn.disabled = false; btn.textContent = "▶ Join live dialogue";
+      $("liveMeta").textContent = `${pillar}${T(started ? "dash.started" : "dash.starts")} ${fmt(next.start, { hour: "2-digit", minute: "2-digit" })} ${T("ev.yourtime")} (${wat(next.start)} ${T("ev.camtime")}) · ${T("dash.moderated")}`;
+      btn.disabled = false; btn.textContent = T("dash.join");
     } else {
-      $("liveMeta").textContent = `${pillar}${fmt(next.start, { weekday: "long", day: "numeric", month: "long", hour: "2-digit", minute: "2-digit" })} your time (${wat(next.start)} Cameroon time)`;
-      btn.disabled = true; btn.textContent = `Opens ${fmt(next.opens, { hour: "2-digit", minute: "2-digit" })}`;
+      $("liveMeta").textContent = `${pillar}${fmt(next.start, { weekday: "long", day: "numeric", month: "long", hour: "2-digit", minute: "2-digit" })} ${T("ev.yourtime")} (${wat(next.start)} ${T("ev.camtime")})`;
+      btn.disabled = true; btn.textContent = `${T("dash.opens")} ${fmt(next.opens, { hour: "2-digit", minute: "2-digit" })}`;
     }
   }
 
@@ -84,9 +86,9 @@ function render() {
     ? rest.map((e) => `
         <div class="up-row">
           <div class="up-date"><small>${esc(fmt(e.start, { weekday: "short" }))}</small>${esc(fmt(e.start, { day: "numeric" }))}</div>
-          <div><b>${esc(e.title)}</b><br><span class="muted">${esc(fmt(e.start, { month: "short", hour: "2-digit", minute: "2-digit" }))} your time · ${wat(e.start)} WAT${e.pillar ? " · " + PILLARS[e.pillar] : ""}</span></div>
+          <div><b>${esc(e.title)}</b><br><span class="muted">${esc(fmt(e.start, { month: "short", hour: "2-digit", minute: "2-digit" }))} ${T("ev.yourtime")} · ${wat(e.start)} WAT${e.pillar ? " · " + pillarName(e.pillar) : ""}</span></div>
         </div>`).join("")
-    : `<p class="muted">No other dialogues scheduled yet.</p>`;
+    : `<p class="muted">${T("dash.noother")}</p>`;
 }
 
 // ---------- Room ----------
@@ -96,17 +98,26 @@ function openRoom(event) {
   $("roomPanel").scrollIntoView({ behavior: "smooth", block: "start" });
 }
 
+// ---------- Header ----------
+function renderHeader() {
+  if (!me) return;
+  const first = (me.name || "").split(" ")[0];
+  $("welcome").textContent = `${T("dash.welcome")}, ${first}`;
+  const roleKey = { parent: "role.parent", teacher: "role.teacher", school: "role.school", "youth-leader": "role.youth", moderator: "role.moderator", other: "role.participant" }[me.role] || "role.participant";
+  const country = me.country ? (T("country." + me.country) === "country." + me.country ? me.country : T("country." + me.country)) : "";
+  $("whoLine").textContent = [T(roleKey), country, me.child ? `${T("dash.with")} ${me.child}` : ""].filter(Boolean).join(" · ");
+  $("tzPill").textContent = T("dash.tz") + " " + Intl.DateTimeFormat().resolvedOptions().timeZone.replace(/_/g, " ");
+}
+
+document.addEventListener("cypo:lang", () => { renderHeader(); if (me) render(); });
+
 // ---------- Boot ----------
 (async () => {
   const { data: { user } } = await supabaseClient.auth.getUser();
   if (!user) { window.location.href = "/dialogue/join.html#login"; return; }
 
   me = await loadProfile(user);
-  const first = (me.name || "").split(" ")[0];
-  $("welcome").textContent = `Welcome, ${first}`;
-  const roleLabel = { parent: "Parent / guardian", teacher: "Teacher", school: "School", "youth-leader": "Youth leader", moderator: "Moderator", other: "Participant" }[me.role] || "Participant";
-  $("whoLine").textContent = [roleLabel, me.country, me.child ? `with ${me.child}` : ""].filter(Boolean).join(" · ");
-  $("tzPill").textContent = "Your time zone: " + Intl.DateTimeFormat().resolvedOptions().timeZone.replace(/_/g, " ");
+  renderHeader();
 
   await loadEvents();
   render();
