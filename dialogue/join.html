@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Create account or log in | CYPO Global Dialogue</title>
+<meta name="description" content="Create your free CYPO Global Dialogue account or log in to join live peace dialogues.">
+<link rel="icon" type="image/png" href="/dialogue/assets/logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,700&family=Karla:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/dialogue/css/dialogue.css?v=3">
+</head>
+<body class="auth-page">
+
+<header class="nav">
+  <div class="container nav-inner">
+    <a href="/dialogue/" class="brand">
+      <img src="/dialogue/assets/logo.png" alt="CYPO logo">
+      <span><strong>CYPO</strong> Global Dialogue</span>
+    </a>
+    <a href="/dialogue/" class="nav-main">← Back</a>
+  </div>
+</header>
+
+<main class="auth-wrap">
+  <div class="auth-side">
+    <span class="eyebrow eyebrow-light">Join the Global Dialogue</span>
+    <h1>One account. Every live dialogue.</h1>
+    <p>Create a free account once. Whenever a dialogue is live, log in and press <strong>Join live dialogue</strong>. No codes, no waiting.</p>
+    <ul class="auth-points">
+      <li>Free for families, teachers and schools worldwide</li>
+      <li>Every session is moderated by CYPO adults</li>
+      <li>Times shown in your own time zone</li>
+    </ul>
+  </div>
+
+  <div class="auth-card">
+    <div class="alreadyin" id="alreadyIn" hidden>
+      You're already logged in. <a href="/dialogue/room.html">Go to your dialogue page →</a>
+    </div>
+
+    <div class="tabs" role="tablist">
+      <button type="button" role="tab" data-tab="signup" aria-selected="true">Create account</button>
+      <button type="button" role="tab" data-tab="login" aria-selected="false">Log in</button>
+    </div>
+
+    <!-- CREATE ACCOUNT -->
+    <form id="signupForm" data-panel="signup" novalidate>
+      <div class="field">
+        <label for="sName">Your full name</label>
+        <input id="sName" name="full_name" type="text" autocomplete="name" required>
+      </div>
+      <div class="field-row">
+        <div class="field">
+          <label for="sEmail">Email</label>
+          <input id="sEmail" name="email" type="email" autocomplete="email" required>
+        </div>
+        <div class="field">
+          <label for="sPass">Password</label>
+          <input id="sPass" name="password" type="password" autocomplete="new-password" minlength="6" required>
+        </div>
+      </div>
+      <div class="field-row">
+        <div class="field">
+          <label for="sCountry">Country</label>
+          <input id="sCountry" name="country" type="text" autocomplete="country-name" required>
+        </div>
+        <div class="field">
+          <label for="sRole">I am a…</label>
+          <select id="sRole" name="role" required>
+            <option value="">Choose one</option>
+            <option value="parent">Parent / guardian</option>
+            <option value="teacher">Teacher</option>
+            <option value="school">School</option>
+            <option value="youth-leader">Youth leader</option>
+            <option value="other">Other</option>
+          </select>
+        </div>
+      </div>
+      <div class="field-row">
+        <div class="field">
+          <label for="sChild">Child's first name <span class="opt">(optional)</span></label>
+          <input id="sChild" name="child_name" type="text">
+        </div>
+        <div class="field field-sm">
+          <label for="sAge">Child's age <span class="opt">(optional)</span></label>
+          <input id="sAge" name="child_age" type="number" min="2" max="18" inputmode="numeric">
+        </div>
+      </div>
+      <label class="check">
+        <input type="checkbox" name="agree">
+        <span>I am an adult (parent, guardian, teacher or leader). An adult will stay with any child during dialogues, and we will not record or screenshot sessions.</span>
+      </label>
+      <button type="submit" class="btn btn-navy btn-block">Create my account</button>
+      <p class="form-note" id="signupNote" role="status" aria-live="polite"></p>
+    </form>
+
+    <!-- LOG IN -->
+    <form id="dLoginForm" data-panel="login" hidden novalidate>
+      <div class="field">
+        <label for="lEmail">Email</label>
+        <input id="lEmail" name="email" type="email" autocomplete="email" required>
+      </div>
+      <div class="field">
+        <label for="lPass">Password</label>
+        <input id="lPass" name="password" type="password" autocomplete="current-password" required>
+      </div>
+      <button type="submit" class="btn btn-navy btn-block">Log in</button>
+      <p class="form-note" id="loginNote" role="status" aria-live="polite"></p>
+      <p class="form-hint">Already enrolled with CYPO in Kumba? Use the same email and password.</p>
+    </form>
+  </div>
+</main>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="/js/supabase-config.js"></script>
+<script src="/dialogue/js/account.js?v=1"></script>
+</body>
+</html>

@@ -13,7 +13,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,700&family=Karla:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/dialogue/css/dialogue.css?v=2">
+<link rel="stylesheet" href="/dialogue/css/dialogue.css?v=3">
 </head>
 <body>
 
@@ -30,6 +30,7 @@
       <a href="#pillars">Pillars</a>
       <a href="#dialogues">Live dialogues</a>
       <a href="#contact">Contact</a>
+      <a href="/dialogue/join.html#login">Log in</a>
       <a href="/" class="nav-main">← Main site</a>
     </nav>
     <button class="nav-toggle" id="navToggle" aria-label="Open menu" aria-expanded="false">
@@ -54,8 +55,8 @@
         led from Kumba, Cameroon.
       </p>
       <div class="hero-actions">
-        <a href="#join" class="btn btn-gold">Join the Global Dialogue</a>
-        <a href="#dialogues" class="btn btn-ghost">See upcoming dialogues</a>
+        <a href="#join" class="btn btn-gold">Create a free account</a>
+        <a href="/dialogue/join.html#login" class="btn btn-ghost">Log in</a>
       </div>
     </div>
     <figure class="hero-photo">
@@ -74,68 +75,76 @@
       <span class="eyebrow eyebrow-light">Join the Global Dialogue</span>
       <h2>Bring your family, your class or your school to the table.</h2>
       <p>
-        Tell us who you are and where you are. We'll invite you to the next live dialogue and help your
-        school or family register safely on the CYPO portal.
+        Create a free account in one minute. Whenever a dialogue is live, log in and press
+        <strong>Join live dialogue</strong>. That's it.
       </p>
       <div class="register-cards">
-        <a class="register-card" href="/signup.html?role=parent">
+        <a class="register-card" href="/dialogue/join.html#login">
           <span class="rc-icon" aria-hidden="true">
-            <svg viewBox="0 0 24 24"><path d="M8 11a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7Zm8 1a3 3 0 1 0 0-6 3 3 0 0 0 0 6ZM2 20c0-3.3 2.7-6 6-6s6 2.7 6 6H2Zm12.6 0c0-1.9-.7-3.6-1.9-4.9.9-.6 2-1.1 3.3-1.1 2.8 0 5 2.2 5 5v1h-6.4Z"/></svg>
+            <svg viewBox="0 0 24 24"><path d="M10 17l5-5-5-5v3H3v4h7v3Zm9-14h-7v2h7v14h-7v2h7a2 2 0 0 0 2-2V5a2 2 0 0 0-2-2Z"/></svg>
           </span>
           <span>
-            <strong>Parent registration</strong>
-            <small>Register your child with CYPO</small>
+            <strong>Already have an account?</strong>
+            <small>Log in to your dialogue page</small>
           </span>
           <span class="rc-arrow">→</span>
         </a>
-        <a class="register-card" href="/signup.html?role=teacher">
+        <a class="register-card" href="/signup.html?role=parent">
           <span class="rc-icon" aria-hidden="true">
             <svg viewBox="0 0 24 24"><path d="M12 3 1 9l11 6 9-4.9V17h2V9L12 3Zm-6.5 9.2V16c0 1.9 2.9 4 6.5 4s6.5-2.1 6.5-4v-3.8L12 15.8l-6.5-3.6Z"/></svg>
           </span>
           <span>
-            <strong>School &amp; teacher registration</strong>
-            <small>Register your school or class</small>
+            <strong>Enrol in CYPO programmes (Kumba)</strong>
+            <small>Full parent &amp; school registration</small>
           </span>
           <span class="rc-arrow">→</span>
         </a>
       </div>
     </div>
 
-    <form class="join-form" id="joinForm" novalidate>
-      <h3>Request an invitation</h3>
-      <p class="form-sub">For parents, schools and organisations. Children are registered by a parent or guardian.</p>
-      <div class="field">
-        <label for="jName">Full name</label>
-        <input id="jName" name="full_name" type="text" autocomplete="name" required>
+    <form class="join-form" id="signupForm" novalidate>
+      <h3>Create your free account</h3>
+      <p class="form-sub">For parents, guardians, teachers and schools. Children join with their adult.</p>
+      <div class="alreadyin" id="alreadyIn" hidden>
+        You're already logged in. <a href="/dialogue/room.html">Go to your dialogue page →</a>
       </div>
       <div class="field">
-        <label for="jEmail">Email</label>
-        <input id="jEmail" name="email" type="email" autocomplete="email" required>
+        <label for="sName">Your full name</label>
+        <input id="sName" name="full_name" type="text" autocomplete="name" required>
       </div>
       <div class="field-row">
         <div class="field">
-          <label for="jCountry">Country</label>
-          <input id="jCountry" name="country" type="text" autocomplete="country-name" required>
+          <label for="sEmail">Email</label>
+          <input id="sEmail" name="email" type="email" autocomplete="email" required>
         </div>
         <div class="field">
-          <label for="jRole">I am a…</label>
-          <select id="jRole" name="role" required>
+          <label for="sPass">Password</label>
+          <input id="sPass" name="password" type="password" autocomplete="new-password" minlength="6" required>
+        </div>
+      </div>
+      <div class="field-row">
+        <div class="field">
+          <label for="sCountry">Country</label>
+          <input id="sCountry" name="country" type="text" autocomplete="country-name" required>
+        </div>
+        <div class="field">
+          <label for="sRole">I am a…</label>
+          <select id="sRole" name="role" required>
             <option value="">Choose one</option>
             <option value="parent">Parent / guardian</option>
+            <option value="teacher">Teacher</option>
             <option value="school">School</option>
-            <option value="educator">Teacher / educator</option>
             <option value="youth-leader">Youth leader</option>
-            <option value="organisation">Organisation</option>
             <option value="other">Other</option>
           </select>
         </div>
       </div>
-      <div class="field">
-        <label for="jMessage">Message <span class="opt">(optional)</span></label>
-        <textarea id="jMessage" name="message" rows="3" placeholder="Number of children, age group, language…"></textarea>
-      </div>
-      <button type="submit" class="btn btn-navy btn-block" id="joinSubmit">Send my request</button>
-      <p class="form-note" id="joinNote" role="status" aria-live="polite"></p>
+      <label class="check">
+        <input type="checkbox" name="agree">
+        <span>I am an adult. An adult will stay with any child during dialogues, and we will not record or screenshot sessions.</span>
+      </label>
+      <button type="submit" class="btn btn-navy btn-block">Create my account</button>
+      <p class="form-note" id="signupNote" role="status" aria-live="polite"></p>
     </form>
   </div>
 </section>
@@ -145,16 +154,15 @@
   <div class="container">
     <div class="section-head">
       <span class="eyebrow">How a child joins</span>
-      <h2>Safe by design, from registration to the dialogue room</h2>
+      <h2>From sign-up to the dialogue room in four steps</h2>
     </div>
-    <ol class="how-steps">
-      <li><span>1</span><strong>Parent registers</strong><p>A parent or school registers the child on the CYPO portal.</p></li>
-      <li><span>2</span><strong>CYPO verifies</strong><p>We approve the registration after confirming parental consent.</p></li>
-      <li><span>3</span><strong>Invitation sent</strong><p>The child receives an invitation to an upcoming dialogue.</p></li>
-      <li><span>4</span><strong>Log in</strong><p>On the day, the child logs in to the portal with their account.</p></li>
-      <li><span>5</span><strong>Join live dialogue</strong><p>One click opens the moderated Peace Dialogue Room, without leaving the portal.</p></li>
+    <ol class="how-steps how-4">
+      <li><span>1</span><strong>Create an account</strong><p>A parent, teacher or school signs up for free. It takes one minute.</p></li>
+      <li><span>2</span><strong>Log in</strong><p>On the day of a dialogue, log in to your CYPO dialogue page.</p></li>
+      <li><span>3</span><strong>Press Join</strong><p>The Join button opens 15 minutes before the dialogue starts.</p></li>
+      <li><span>4</span><strong>Talk peace</strong><p>The moderated Peace Dialogue Room opens inside the portal. No other app needed.</p></li>
     </ol>
-    <p class="how-note">Every dialogue is moderated by adults. Access is restricted to registered participants, and recording is not allowed.</p>
+    <p class="how-note">Every dialogue is moderated by adults. Only logged-in participants can enter, and recording is not allowed.</p>
   </div>
 </section>
 
@@ -292,6 +300,7 @@
 <script src="https://cdn.jsdelivr.net/npm/d3-geo@3"></script>
 <script src="https://cdn.jsdelivr.net/npm/topojson-client@3"></script>
 <script src="/js/supabase-config.js"></script>
-<script src="/dialogue/js/dialogue.js?v=2"></script>
+<script src="/dialogue/js/dialogue.js?v=3"></script>
+<script src="/dialogue/js/account.js?v=1"></script>
 </body>
 </html>

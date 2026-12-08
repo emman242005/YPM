@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>My dialogues | CYPO Global Dialogue</title>
+<meta name="robots" content="noindex">
+<link rel="icon" type="image/png" href="/dialogue/assets/logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,700&family=Karla:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/dialogue/css/dialogue.css?v=3">
+</head>
+<body class="dash-page">
+
+<div class="dash" id="dash" hidden>
+  <aside class="dash-side">
+    <a href="/dialogue/" class="brand brand-light">
+      <img src="/dialogue/assets/logo.png" alt="CYPO logo">
+      <span><strong>CYPO</strong> Portal</span>
+    </a>
+    <nav>
+      <a href="#live" class="on">Dashboard</a>
+      <a href="#upcoming">Coming up</a>
+      <a href="#rules">Room rules</a>
+      <a href="/dialogue/">Global Dialogue home</a>
+      <button type="button" id="logoutBtn">Log out</button>
+    </nav>
+  </aside>
+
+  <main class="dash-main">
+    <header class="dash-head">
+      <div>
+        <h1 id="welcome">Welcome</h1>
+        <p class="sub" id="whoLine">Your Peace Dialogue sessions appear here.</p>
+      </div>
+      <span class="tz-pill" id="tzPill"></span>
+    </header>
+
+    <section class="live-card" id="live">
+      <div>
+        <span class="live-badge" id="liveBadge" hidden><i></i> LIVE NOW</span>
+        <span class="soon-badge" id="soonBadge" hidden>NEXT DIALOGUE</span>
+        <h2 id="liveTitle">No dialogue right now</h2>
+        <p id="liveMeta">When a dialogue is scheduled, it will appear here. The Join button opens 15 minutes before the start.</p>
+      </div>
+      <button type="button" class="join-btn" id="joinBtn" disabled>▶ Join live dialogue</button>
+    </section>
+
+    <!-- The Zoom meeting will be mounted here when we link it -->
+    <section class="room-panel" id="roomPanel" hidden>
+      <div class="room-panel-head">
+        <strong>Peace Dialogue Room</strong>
+        <button type="button" id="closeRoom" class="link-btn">Close</button>
+      </div>
+      <div id="zoomMount" class="zoom-mount">
+        <div class="room-pending">
+          <h3>The meeting room is being connected</h3>
+          <p>The live video room will open right here, inside the CYPO portal. It is not switched on yet. CYPO will share the start date.</p>
+        </div>
+      </div>
+    </section>
+
+    <div class="dash-cards">
+      <section class="card" id="upcoming">
+        <h3>Coming up</h3>
+        <div id="upcomingList"><p class="muted">Loading…</p></div>
+      </section>
+      <section class="card" id="rules">
+        <h3>Room rules</h3>
+        <ul class="rules">
+          <li>An adult stays with the child during the whole session.</li>
+          <li>Raise your hand to speak. The moderator gives the floor.</li>
+          <li>No recording or screenshots.</li>
+          <li>Be kind. The moderator can remove anyone.</li>
+        </ul>
+      </section>
+    </div>
+  </main>
+</div>
+
+<p class="dash-loading" id="dashLoading">Loading your page…</p>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="/js/supabase-config.js"></script>
+<script src="/dialogue/js/room.js?v=1"></script>
+</body>
+</html>

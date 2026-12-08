@@ -34,6 +34,8 @@ let pendingRole = null;
 let pendingEmail = null;
 let pendingParentData = null;
 let pendingTeacherData = null;
+// Where finish-step messages go: the OTP screen, or the form itself when no email code is needed
+let statusNote = null;
 
 // ==========================================================================
 // PARENT SIGNUP — PHASE 1: create account, send to OTP screen
@@ -73,6 +75,14 @@ if (parentForm) {
         childName, childAge, childSchool, program,
         emergencyName, emergencyPhone, birthCertFile
       };
+
+      // Email confirmation switched off in Supabase → no code needed, finish straight away
+      if (authData.session) {
+        statusNote = note;
+        note.textContent = "Account created! Finishing your registration...";
+        await finishParentRegistration(authData.user.id);
+        return;
+      }
 
       document.getElementById('otpEmailDisplay').textContent = email;
       parentForm.classList.add('hidden');
@@ -117,6 +127,14 @@ if (teacherForm) {
       pendingTeacherData = {
         fullName, phone, email, school, grade, proofFile, cvFile
       };
+
+      // Email confirmation switched off in Supabase → no code needed, finish straight away
+      if (authData.session) {
+        statusNote = note;
+        note.textContent = "Account created! Finishing your registration...";
+        await finishTeacherRegistration(authData.user.id);
+        return;
+      }
 
       document.getElementById('otpEmailDisplay').textContent = email;
       teacherForm.classList.add('hidden');
@@ -180,19 +198,19 @@ async function finishParentRegistration(userId) {
   const { error: uploadError } = await supabaseClient.storage
     .from('child-documents')
     .upload(filePath, d.birthCertFile, { upsert: true });
-  if (uploadError) { otpNote.textContent = "Error: " + uploadError.message; return; }
+  if (uploadError) { (statusNote || otpNote).textContent = "Error: " + uploadError.message; return; }
 
   const idExt = d.idCardFile.name.split('.').pop();
   const idPath = `${userId}/id-card.${idExt}`;
   const { error: idUploadError } = await supabaseClient.storage
     .from('child-documents')
     .upload(idPath, d.idCardFile, { upsert: true });
-  if (idUploadError) { otpNote.textContent = "Error: " + idUploadError.message; return; }
+  if (idUploadError) { (statusNote || otpNote).textContent = "Error: " + idUploadError.message; return; }
 
   const { error: parentInsertError } = await supabaseClient
     .from('parents')
     .insert({ id: userId, full_name: d.fullName, phone: d.phone, email: d.email, id_card_url: idPath });
-  if (parentInsertError) { otpNote.textContent = "Error: " + parentInsertError.message; return; }
+  if (parentInsertError) { (statusNote || otpNote).textContent = "Error: " + parentInsertError.message; return; }
 
   const { error: childInsertError } = await supabaseClient
     .from('children')
@@ -201,9 +219,9 @@ async function finishParentRegistration(userId) {
       program: d.program, emergency_contact_name: d.emergencyName,
       emergency_contact_phone: d.emergencyPhone, birth_certificate_url: filePath
     });
-  if (childInsertError) { otpNote.textContent = "Error: " + childInsertError.message; return; }
+  if (childInsertError) { (statusNote || otpNote).textContent = "Error: " + childInsertError.message; return; }
 
-  otpNote.textContent = "All done! Redirecting to payment...";
+  (statusNote || otpNote).textContent = "All done! Redirecting to payment...";
   setTimeout(() => { window.location.href = "payment.html?role=parent"; }, 1200);
 }
 
@@ -215,14 +233,14 @@ async function finishTeacherRegistration(userId) {
   const { error: proofUploadError } = await supabaseClient.storage
     .from('teacher-documents')
     .upload(proofPath, d.proofFile, { upsert: true });
-  if (proofUploadError) { otpNote.textContent = "Error: " + proofUploadError.message; return; }
+  if (proofUploadError) { (statusNote || otpNote).textContent = "Error: " + proofUploadError.message; return; }
 
   const cvExt = d.cvFile.name.split('.').pop();
   const cvPath = `${userId}/cv.${cvExt}`;
   const { error: cvUploadError } = await supabaseClient.storage
     .from('teacher-documents')
     .upload(cvPath, d.cvFile, { upsert: true });
-  if (cvUploadError) { otpNote.textContent = "Error: " + cvUploadError.message; return; }
+  if (cvUploadError) { (statusNote || otpNote).textContent = "Error: " + cvUploadError.message; return; }
 
   const { error: teacherInsertError } = await supabaseClient
     .from('teachers')
@@ -230,8 +248,8 @@ async function finishTeacherRegistration(userId) {
       id: userId, full_name: d.fullName, phone: d.phone, email: d.email,
       school: d.school, grade_level: d.grade, proof_of_teaching_url: proofPath, cv_url: cvPath
     });
-  if (teacherInsertError) { otpNote.textContent = "Error: " + teacherInsertError.message; return; }
+  if (teacherInsertError) { (statusNote || otpNote).textContent = "Error: " + teacherInsertError.message; return; }
 
-  otpNote.textContent = "All done! Redirecting to payment...";
+  (statusNote || otpNote).textContent = "All done! Redirecting to payment...";
   setTimeout(() => { window.location.href = "payment.html?role=teacher"; }, 1200);
 }

@@ -3,7 +3,7 @@
 // ==========================================================================
 // Uses the site-wide client from /js/supabase-config.js (supabaseClient)
 const WORLD_URL = window.CYPO_WORLD_URL || "https://cdn.jsdelivr.net/npm/world-atlas@2/countries-110m.json";
-const PORTAL_LOGIN = "/login.html";
+const PORTAL_LOGIN = "/dialogue/join.html#login";
 
 // The one country we know for certain. Everything else comes from the database.
 const HOST_FALLBACK = [{ name: "Cameroon", iso_numeric: "120", status: "host" }];
@@ -102,7 +102,7 @@ async function loadEvents() {
   }
 
   if (!events.length) {
-    list.innerHTML = `<p class="event-empty">No live dialogues are scheduled yet. <a href="#join">Request an invitation</a> and we'll tell you as soon as the next one is announced.</p>`;
+    list.innerHTML = `<p class="event-empty">No live dialogues are scheduled yet. <a href="#join">Create a free account</a> and it will appear on your dialogue page as soon as it is announced.</p>`;
     return;
   }
 
@@ -124,44 +124,6 @@ async function loadEvents() {
       </article>`;
   }).join("");
 }
-
-// ---------- Join form ----------
-$("joinForm").addEventListener("submit", async (e) => {
-  e.preventDefault();
-  const form = e.target, note = $("joinNote"), btn = $("joinSubmit");
-  note.className = "form-note"; note.textContent = "";
-
-  const payload = {
-    full_name: form.full_name.value.trim(),
-    email: form.email.value.trim(),
-    country: form.country.value.trim(),
-    role: form.role.value,
-    message: form.message.value.trim() || null,
-  };
-
-  let ok = true;
-  for (const [k, v] of Object.entries({ full_name: payload.full_name, email: payload.email, country: payload.country, role: payload.role })) {
-    const bad = !v || (k === "email" && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v));
-    form[k].closest(".field").classList.toggle("invalid", bad);
-    if (bad) ok = false;
-  }
-  if (!ok) { note.classList.add("err"); note.textContent = "Please fill in the highlighted fields."; return; }
-  if (!db) { note.classList.add("err"); note.textContent = "We can't connect right now. Email youngpeacemakers2026@gmail.com instead."; return; }
-
-  btn.disabled = true; btn.textContent = "Sending…";
-  const { error } = await db.from("dialogue_interest").insert(payload);
-  btn.disabled = false; btn.textContent = "Send my request";
-
-  if (error) {
-    console.error(error);
-    note.classList.add("err");
-    note.textContent = "Something went wrong. Please try again, or email youngpeacemakers2026@gmail.com.";
-    return;
-  }
-  form.reset();
-  note.classList.add("ok");
-  note.textContent = "Thank you! We'll email you the details of the next live dialogue.";
-});
 
 // ---------- Boot ----------
 (async () => {

@@ -53,6 +53,17 @@ if (loginForm) {
         return;
       }
 
+      const { data: dialogueData } = await supabaseClient
+        .from('dialogue_participants')
+        .select('id')
+        .eq('id', userId)
+        .maybeSingle();
+
+      if (dialogueData || (data.user.user_metadata && data.user.user_metadata.dialogue)) {
+        window.location.href = "/dialogue/room.html";
+        return;
+      }
+
       loginNote.textContent = "Account found, but no profile data matched. Contact support.";
 
     } catch (err) {
