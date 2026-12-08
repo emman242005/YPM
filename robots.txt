@@ -9,5 +9,7 @@ Disallow: /admin-announcements.html
 Disallow: /dashboard-parent.html
 Disallow: /dashboard-teacher.html
 Disallow: /payment.html
+Disallow: /dialogue/admin.html
+Disallow: /dialogue/room.html
 
 Sitemap: https://youngpeacemakers.com/sitemap.xml

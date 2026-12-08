@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dialogue Admin | CYPO Global Dialogue</title>
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" type="image/png" href="/dialogue/assets/logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,700&family=Karla:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/dialogue/css/dialogue.css?v=5">
+<link rel="stylesheet" href="/dialogue/css/admin.css?v=1">
+</head>
+<body class="dash-page admin-page">
+
+<!-- ============ LOGIN (shown when not logged in) ============ -->
+<main class="adm-login" id="loginView" hidden>
+  <div class="auth-card">
+    <a href="/dialogue/" class="brand"><img src="/dialogue/assets/logo.png" alt="CYPO logo"><span><strong>CYPO</strong> Dialogue Admin</span></a>
+    <h1>Admin log in</h1>
+    <p class="muted">For Global Dialogue admins only.</p>
+    <form id="admLoginForm" novalidate>
+      <div class="field"><label for="aEmail">Email</label><input id="aEmail" name="email" type="email" autocomplete="username" required></div>
+      <div class="field"><label for="aPass">Password</label><input id="aPass" name="password" type="password" autocomplete="current-password" required></div>
+      <button type="submit" class="btn btn-navy btn-block">Log in</button>
+      <p class="form-note" id="admLoginNote" role="status" aria-live="polite"></p>
+    </form>
+  </div>
+</main>
+
+<!-- ============ NOT AN ADMIN ============ -->
+<main class="adm-login" id="deniedView" hidden>
+  <div class="auth-card">
+    <h1>No admin access</h1>
+    <p class="muted">You're logged in as <strong id="deniedEmail"></strong>, but this account is not a Global Dialogue admin.</p>
+    <button type="button" class="btn btn-navy btn-block" data-logout>Log out</button>
+  </div>
+</main>
+
+<!-- ============ ADMIN APP ============ -->
+<div class="dash" id="appView" hidden>
+  <aside class="dash-side">
+    <a href="/dialogue/" class="brand brand-light"><img src="/dialogue/assets/logo.png" alt="CYPO logo"><span><strong>CYPO</strong> Dialogue Admin</span></a>
+    <nav>
+      <a href="#sessions" data-tab="sessions" class="on">Sessions</a>
+      <a href="#countries" data-tab="countries">Countries</a>
+      <a href="#participants" data-tab="participants">Participants</a>
+      <a href="/dialogue/" target="_blank" rel="noopener">View public page ↗</a>
+      <button type="button" data-logout>Log out</button>
+    </nav>
+  </aside>
+
+  <main class="dash-main">
+    <header class="dash-head">
+      <div>
+        <h1 id="admTitle">Sessions</h1>
+        <p class="sub">Signed in as <strong id="admName"></strong> · All times are <strong>Cameroon time (WAT, UTC+1)</strong></p>
+      </div>
+    </header>
+
+    <div class="stats">
+      <div class="stat"><b id="stUpcoming">–</b><span>upcoming sessions</span></div>
+      <div class="stat"><b id="stCountries">–</b><span>countries on the map</span></div>
+      <div class="stat"><b id="stPeople">–</b><span>participant accounts</span></div>
+    </div>
+
+    <!-- ---------- SESSIONS ---------- -->
+    <section class="tab" data-panel="sessions">
+      <form class="card adm-form" id="sessionForm" novalidate>
+        <h3 id="sessionFormTitle">Add a session</h3>
+        <input type="hidden" name="id">
+        <div class="field"><label for="sTitle">Title</label><input id="sTitle" name="title" type="text" maxlength="120" required></div>
+        <div class="field-row">
+          <div class="field"><label for="sPillar">Pillar</label>
+            <select id="sPillar" name="pillar">
+              <option value="peace">Peace</option>
+              <option value="conflict-resolution">Conflict Resolution</option>
+              <option value="emotional-regulation">Emotional Regulation</option>
+            </select>
+          </div>
+          <div class="field"><label for="sDate">Date</label><input id="sDate" name="date" type="date" required></div>
+          <div class="field"><label for="sTime">Start (Cameroon time)</label><input id="sTime" name="time" type="time" required></div>
+          <div class="field field-xs"><label for="sDur">Minutes</label><input id="sDur" name="duration" type="number" min="15" max="240" step="5" value="60" required></div>
+        </div>
+        <div class="field"><label for="sDesc">Short description <span class="opt">(optional, shown publicly)</span></label><textarea id="sDesc" name="description" rows="2" maxlength="300"></textarea></div>
+        <label class="check"><input type="checkbox" name="published" checked><span>Published (visible on the website and dashboards)</span></label>
+        <div class="adm-actions">
+          <button type="submit" class="btn btn-navy" id="sessionSubmit">Add session</button>
+          <button type="button" class="btn btn-ghost" id="sessionCancel" hidden>Cancel edit</button>
+        </div>
+        <p class="form-note" id="sessionNote" role="status" aria-live="polite"></p>
+      </form>
+
+      <div class="card">
+        <div class="card-head">
+          <h3>All sessions</h3>
+          <label class="check check-inline"><input type="checkbox" id="showPast"><span>Show past sessions</span></label>
+        </div>
+        <div class="table-wrap">
+          <table class="adm-table">
+            <thead><tr><th>Date &amp; time (WAT)</th><th>Title</th><th>Pillar</th><th>Length</th><th>Status</th><th></th></tr></thead>
+            <tbody id="sessionRows"><tr><td colspan="6" class="muted">Loading…</td></tr></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ---------- COUNTRIES ---------- -->
+    <section class="tab" data-panel="countries" hidden>
+      <form class="card adm-form" id="countryForm" novalidate>
+        <h3>Add a country to the map</h3>
+        <div class="field-row">
+          <div class="field"><label for="cPick">Country</label><select id="cPick" name="country" required></select></div>
+          <div class="field"><label for="cStatus">Shown as</label>
+            <select id="cStatus" name="status"><option value="participating">Participating (navy)</option><option value="host">Host (gold)</option></select>
+          </div>
+        </div>
+        <div class="adm-actions"><button type="submit" class="btn btn-navy">Add to map</button></div>
+        <p class="form-note" id="countryNote" role="status" aria-live="polite"></p>
+      </form>
+      <div class="card">
+        <h3>Countries on the map</h3>
+        <div class="table-wrap">
+          <table class="adm-table">
+            <thead><tr><th>Country</th><th>Shown as</th><th>Added</th><th></th></tr></thead>
+            <tbody id="countryRows"><tr><td colspan="4" class="muted">Loading…</td></tr></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ---------- PARTICIPANTS ---------- -->
+    <section class="tab" data-panel="participants" hidden>
+      <div class="card">
+        <div class="card-head">
+          <h3>Participant accounts</h3>
+          <div class="card-tools">
+            <input type="search" id="pSearch" placeholder="Search name, email, country…" aria-label="Search participants">
+            <button type="button" class="btn btn-ghost btn-sm" id="pExport">Export CSV</button>
+          </div>
+        </div>
+        <div class="table-wrap">
+          <table class="adm-table">
+            <thead><tr><th>Name</th><th>Email</th><th>Country</th><th>Role</th><th>Child</th><th>Joined</th><th></th></tr></thead>
+            <tbody id="peopleRows"><tr><td colspan="7" class="muted">Loading…</td></tr></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+  </main>
+</div>
+
+<p class="dash-loading" id="bootLoading">Loading…</p>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="/js/supabase-config.js"></script>
+<script src="/dialogue/js/admin.js?v=1"></script>
+</body>
+</html>
