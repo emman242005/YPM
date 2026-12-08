@@ -81,7 +81,8 @@ function render() {
     }
   }
 
-  const rest = events.filter((e) => e !== current).slice(0, 5);
+  const view = $("dashMain").dataset.view;
+  const rest = events.filter((e) => e !== current).slice(0, view === "upcoming" ? 20 : 3);
   $("upcomingList").innerHTML = rest.length
     ? rest.map((e) => `
         <div class="up-row">
@@ -110,6 +111,24 @@ function renderHeader() {
 }
 
 document.addEventListener("cypo:lang", () => { renderHeader(); if (me) render(); });
+
+// ---------- Sidebar views: Dashboard / Coming up / Room rules ----------
+function showView(view) {
+  if (!["home", "upcoming", "rules"].includes(view)) view = "home";
+  $("dashMain").dataset.view = view;
+  document.querySelectorAll(".dash-side [data-view]").forEach((a) => a.classList.toggle("on", a.dataset.view === view));
+  if (me) render();
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+document.querySelectorAll(".dash-side [data-view]").forEach((a) =>
+  a.addEventListener("click", (e) => {
+    e.preventDefault();
+    history.replaceState(null, "", "#" + a.dataset.view);
+    showView(a.dataset.view);
+  })
+);
+showView(location.hash.slice(1));
+window.addEventListener("hashchange", () => showView(location.hash.slice(1)));
 
 // ---------- Boot ----------
 (async () => {

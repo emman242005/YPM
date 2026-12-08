@@ -325,3 +325,16 @@ h2 { font-size: clamp(1.9rem, 3.4vw, 2.7rem); }
 [dir="rtl"] .dash-side nav a, [dir="rtl"] .dash-side nav button { text-align: right; }
 [dir="rtl"] .rules { padding-left: 0; padding-right: 1.1rem; }
 @media (max-width: 600px) { .nav-tools .tz-pill { display: none; } }
+
+/* Dashboard views */
+.dash-main[data-view="upcoming"] .live-card,
+.dash-main[data-view="upcoming"] .room-panel,
+.dash-main[data-view="upcoming"] #rules,
+.dash-main[data-view="rules"] .live-card,
+.dash-main[data-view="rules"] .room-panel,
+.dash-main[data-view="rules"] #upcoming { display: none; }
+.dash-main[data-view="upcoming"] .dash-cards,
+.dash-main[data-view="rules"] .dash-cards { grid-template-columns: 1fr; margin-top: 0; }
+.dash-main[data-view="upcoming"] .card h3,
+.dash-main[data-view="rules"] .card h3 { font-size: 1.5rem; }
+.dash-main[data-view="rules"] .rules { font-size: 1.08rem; gap: .8rem; }
