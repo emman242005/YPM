@@ -47,3 +47,7 @@
 .toast[hidden] { display: none; }
 @media (max-width: 900px) { .stats { grid-template-columns: 1fr; } .card-tools input[type=search] { min-width: 0; width: 100%; } }
 .btn[hidden], .row-actions button[hidden] { display: none; }
+/* Keep wide tables scrolling inside their card instead of stretching the page */
+.tab > * { min-width: 0; }
+.adm-form .field-row > .field { min-width: 0; }
+@media (max-width: 600px) { .field-xs { flex: 1 1 100%; } .row-actions { white-space: normal; } .row-actions button { margin: .15rem 0 .15rem .25rem; } }

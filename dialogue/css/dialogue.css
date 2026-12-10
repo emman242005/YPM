@@ -368,3 +368,19 @@ h2 { font-size: clamp(1.9rem, 3.4vw, 2.7rem); }
   .auth-page .lang-select { font-size: .85rem; padding: .35rem 1.7rem .35rem .75rem; background-position: calc(100% - 13px) 55%, calc(100% - 8px) 55%; }
   .auth-page .nav-main { padding: .35rem .8rem; font-size: .85rem; white-space: nowrap; }
 }
+
+/* ---------- Phone menu (dashboard + admin) ---------- */
+.dash-menu-btn { display: none; }
+@media (max-width: 900px) {
+  .dash-side { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .6rem; padding: .8rem 1rem; position: sticky; top: 0; z-index: 40; cursor: pointer; }
+  .dash-side .brand-light { margin-bottom: 0; cursor: pointer; }
+  .dash-menu-btn { display: inline-flex; align-items: center; gap: .55rem; font: inherit; font-weight: 700; color: var(--white); background: rgba(255, 255, 255, .1); border: 1px solid rgba(255, 255, 255, .18); border-radius: 999px; padding: .5rem .95rem; cursor: pointer; }
+  .dash-menu-btn .bars { display: grid; gap: 4px; width: 18px; }
+  .dash-menu-btn .bars i { display: block; height: 2px; border-radius: 2px; background: var(--white); transition: transform .2s, opacity .2s; }
+  .menu-open .dash-menu-btn .bars i:nth-child(1) { transform: translateY(6px) rotate(45deg); }
+  .menu-open .dash-menu-btn .bars i:nth-child(2) { opacity: 0; }
+  .menu-open .dash-menu-btn .bars i:nth-child(3) { transform: translateY(-6px) rotate(-45deg); }
+  .dash-side nav, .dash-side nav#dashNav { display: none; grid-auto-flow: row; width: 100%; overflow: visible; padding: .4rem 0 .3rem; border-top: 1px solid rgba(255, 255, 255, .1); margin-top: .3rem; cursor: default; }
+  .dash-side.menu-open nav#dashNav { display: grid; }
+  .dash-side nav a, .dash-side nav button { white-space: normal; padding: .85rem .9rem; font-size: 1.02rem; }
+}
