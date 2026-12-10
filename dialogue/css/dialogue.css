@@ -353,5 +353,18 @@ h2 { font-size: clamp(1.9rem, 3.4vw, 2.7rem); }
   .dash-head h1 { font-size: 1.7rem; overflow-wrap: anywhere; }
   .live-card { padding: 1.4rem 1.3rem; }
   .join-btn { width: 100%; white-space: normal; }
-  .nav-tools { flex-wrap: wrap; }
+  .dash-head .nav-tools { flex-wrap: wrap; }
+}
+
+/* Join page top bar on phones: one tidy line */
+.auth-page .nav-inner { gap: .8rem; }
+.auth-page .nav .nav-tools { flex-wrap: nowrap; flex: none; }
+.auth-page .brand { min-width: 0; }
+@media (max-width: 600px) {
+  .auth-page .nav-inner { height: 64px; }
+  .auth-page .brand img { width: 38px; height: 38px; }
+  .auth-page .brand { gap: .5rem; }
+  .auth-page .brand span { font-size: .85rem; line-height: 1.15; }
+  .auth-page .lang-select { font-size: .85rem; padding: .35rem 1.7rem .35rem .75rem; background-position: calc(100% - 13px) 55%, calc(100% - 8px) 55%; }
+  .auth-page .nav-main { padding: .35rem .8rem; font-size: .85rem; white-space: nowrap; }
 }
