@@ -341,3 +341,17 @@ h2 { font-size: clamp(1.9rem, 3.4vw, 2.7rem); }
 
 .dash-side nav a.admin-link { color: var(--gold-soft); }
 .dash-side nav a.admin-link[hidden] { display: none; }
+
+/* Mobile: never let the sidebar menu stretch the page wider than the screen */
+.dash { grid-template-columns: 250px minmax(0, 1fr); }
+.dash > * { min-width: 0; }
+@media (max-width: 900px) {
+  .dash { grid-template-columns: minmax(0, 1fr); }
+  .dash-side { overflow: hidden; }
+  .dash-side nav { overflow-x: auto; -webkit-overflow-scrolling: touch; scrollbar-width: none; }
+  .dash-side nav::-webkit-scrollbar { display: none; }
+  .dash-head h1 { font-size: 1.7rem; overflow-wrap: anywhere; }
+  .live-card { padding: 1.4rem 1.3rem; }
+  .join-btn { width: 100%; white-space: normal; }
+  .nav-tools { flex-wrap: wrap; }
+}
