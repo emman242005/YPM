@@ -12,7 +12,8 @@ const $ = (id) => document.getElementById(id);
 const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 const db = supabaseClient;
 
-let sessions = [], countries = [], people = [];
+let sessions = [], countries = [], people = [], links = {};   // links: event id -> Zoom URL
+const ZOOM_RX = /^https:\/\/([a-z0-9-]+\.)*zoom\.us\/\S+$/i;
 
 // ---------- time helpers (Cameroon time) ----------
 const watParts = (iso) => {
@@ -82,6 +83,9 @@ async function loadSessions() {
     .order("starts_at", { ascending: true });
   if (error) { console.error(error); toast("Could not load sessions: " + error.message, true); return; }
   sessions = data || [];
+  const { data: l, error: lErr } = await db.from("dialogue_event_links").select("event_id, join_url");
+  if (lErr) console.error(lErr);
+  links = Object.fromEntries((l || []).map((x) => [x.event_id, x.join_url]));
   renderSessions();
 }
 
@@ -104,13 +108,14 @@ function renderSessions() {
       <td><b>${esc(s.title)}</b>${s.description ? `<br><span class="muted small">${esc(s.description)}</span>` : ""}</td>
       <td>${esc(PILLARS[s.pillar] || "—")}</td>
       <td class="nowrap">${s.duration_min || 60} min</td>
+      <td class="nowrap">${links[s.id] ? '<span class="badge st-zoom">Zoom ✓</span>' : '<span class="badge st-nolink">No link</span>'}</td>
       <td><span class="badge ${cls}">${label}</span></td>
       <td class="row-actions">
         <button type="button" data-act="edit" data-id="${s.id}">Edit</button>
         <button type="button" data-act="toggle" data-id="${s.id}">${s.is_published ? "Hide" : "Publish"}</button>
         <button type="button" data-act="delete" data-id="${s.id}" class="danger">Delete</button>
       </td></tr>`;
-  }).join("") : `<tr><td colspan="6" class="muted">No ${showPast ? "" : "upcoming "}sessions yet. Add one above.</td></tr>`;
+  }).join("") : `<tr><td colspan="7" class="muted">No ${showPast ? "" : "upcoming "}sessions yet. Add one above.</td></tr>`;
 }
 $("showPast").addEventListener("change", renderSessions);
 
@@ -129,10 +134,11 @@ $("sessionForm").addEventListener("submit", async (e) => {
   const f = e.target;
   const v = { title: f.title.value.trim(), date: f.date.value, time: f.time.value, dur: parseInt(f.duration.value, 10) };
   let bad = false;
-  [["title", !v.title], ["date", !v.date], ["time", !v.time], ["duration", !(v.dur >= 15 && v.dur <= 240)]].forEach(([n, b]) => {
+  const zoom = f.zoom.value.trim();
+  [["title", !v.title], ["date", !v.date], ["time", !v.time], ["duration", !(v.dur >= 15 && v.dur <= 240)], ["zoom", !!zoom && !ZOOM_RX.test(zoom)]].forEach(([n, b]) => {
     f[n].closest(".field").classList.toggle("invalid", b); if (b) bad = true;
   });
-  if (bad) return note("sessionNote", "Please fill in the highlighted fields.", "err");
+  if (bad) return note("sessionNote", zoom && !ZOOM_RX.test(zoom) ? "The Zoom link must start with https:// and be a zoom.us link." : "Please fill in the highlighted fields.", "err");
 
   const row = {
     title: v.title,
@@ -146,10 +152,19 @@ $("sessionForm").addEventListener("submit", async (e) => {
   if (!editing && new Date(row.starts_at) < new Date()) return note("sessionNote", "That date and time is in the past (Cameroon time).", "err");
 
   $("sessionSubmit").disabled = true; note("sessionNote", "Saving…");
-  const q = editing ? db.from("dialogue_events").update(row).eq("id", editing) : db.from("dialogue_events").insert(row);
-  const { error } = await q;
+  const q = editing
+    ? db.from("dialogue_events").update(row).eq("id", editing).select("id").single()
+    : db.from("dialogue_events").insert(row).select("id").single();
+  const { data: saved, error } = await q;
+  if (error) { $("sessionSubmit").disabled = false; return note("sessionNote", "Could not save: " + error.message, "err"); }
+
+  // Zoom link lives in its own private table
+  const eventId = (saved && saved.id) || editing;
+  const linkRes = zoom
+    ? await db.from("dialogue_event_links").upsert({ event_id: eventId, join_url: zoom, updated_at: new Date().toISOString() })
+    : await db.from("dialogue_event_links").delete().eq("event_id", eventId);
   $("sessionSubmit").disabled = false;
-  if (error) return note("sessionNote", "Could not save: " + error.message, "err");
+  if (linkRes.error) return note("sessionNote", "Session saved, but the Zoom link could not be saved: " + linkRes.error.message, "err");
   note("sessionNote", "");
   toast(editing ? "Session updated." : "Session added. It is now on the website.");
   resetSessionForm();
@@ -164,6 +179,7 @@ $("sessionRows").addEventListener("click", async (e) => {
     f.id.value = s.id; f.title.value = s.title; f.pillar.value = s.pillar || "peace";
     f.date.value = p.date; f.time.value = p.time; f.duration.value = s.duration_min || 60;
     f.description.value = s.description || ""; f.published.checked = !!s.is_published;
+    f.zoom.value = links[s.id] || "";
     $("sessionFormTitle").textContent = "Edit session";
     $("sessionSubmit").textContent = "Save changes";
     $("sessionCancel").hidden = false;

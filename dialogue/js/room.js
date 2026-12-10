@@ -66,6 +66,7 @@ async function loadEvents() {
 function render() {
   const now = new Date();
   current = events.find((e) => now >= e.opens && now < e.end) || null;
+  if (current) prefetchLink(current);
   const next = current || events[0] || null;
 
   const btn = $("joinBtn");
@@ -100,10 +101,48 @@ function render() {
     : `<p class="muted">${T("dash.noother")}</p>`;
 }
 
-// ---------- Room ----------
-// Zoom Meeting SDK will be plugged in here (next step).
-function openRoom(event) {
+// ---------- Room: Zoom link ----------
+// The link is fetched in advance once the session is open, so tapping Join can
+// open Zoom immediately (phones block new tabs that aren't opened by a direct tap).
+let joinUrl = null, joinFor = null, fetching = null;
+
+function prefetchLink(ev) {
+  if (!ev) { joinUrl = null; joinFor = null; return Promise.resolve(null); }
+  if (joinFor === ev.id && joinUrl) return Promise.resolve(joinUrl);
+  if (fetching) return fetching;
+  fetching = supabaseClient.rpc("get_dialogue_join_link", { p_event: ev.id }).then(({ data, error }) => {
+    if (error) console.error(error);
+    joinFor = ev.id; joinUrl = !error && data ? data : null; fetching = null;
+    return joinUrl;
+  });
+  return fetching;
+}
+
+let panelState = null;
+function setRoomPanel(state) {
+  panelState = state;
+  const title = $("zoomTitle"), msg = $("zoomMsg"), link = $("zoomLink");
+  const keys = {
+    opening: ["dash.zoom.opening", "dash.zoom.tip", true],
+    ready:   ["dash.zoom.ready", "dash.zoom.readytip", true],
+    wait:    ["dash.zoom.wait", null, false],
+    nolink:  ["dash.zoom.nolinkT", "dash.zoom.nolink", false],
+  }[state];
+  title.textContent = T(keys[0]);
+  if (keys[1]) { msg.hidden = false; msg.textContent = T(keys[1]); } else msg.hidden = true;
+  link.hidden = !(keys[2] && joinUrl);
+  if (joinUrl) link.href = joinUrl;
   $("roomPanel").hidden = false;
+}
+
+function openRoom(event) {
+  if (joinUrl && joinFor === event.id) {
+    window.open(joinUrl, "_blank", "noopener");   // direct tap → allowed on phones
+    setRoomPanel("opening");
+  } else {
+    setRoomPanel("wait");
+    prefetchLink(event).then((url) => setRoomPanel(url ? "ready" : "nolink"));
+  }
   $("roomPanel").scrollIntoView({ behavior: "smooth", block: "start" });
 }
 
@@ -118,7 +157,7 @@ function renderHeader() {
   $("tzPill").textContent = T("dash.tz") + " " + Intl.DateTimeFormat().resolvedOptions().timeZone.replace(/_/g, " ");
 }
 
-document.addEventListener("cypo:lang", () => { renderHeader(); if (me) render(); });
+document.addEventListener("cypo:lang", () => { renderHeader(); if (me) render(); if (panelState && !$("roomPanel").hidden) setRoomPanel(panelState); });
 
 // ---------- Sidebar views: Dashboard / Coming up / Room rules ----------
 function showView(view) {

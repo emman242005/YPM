@@ -51,3 +51,6 @@
 .tab > * { min-width: 0; }
 .adm-form .field-row > .field { min-width: 0; }
 @media (max-width: 600px) { .field-xs { flex: 1 1 100%; } .row-actions { white-space: normal; } .row-actions button { margin: .15rem 0 .15rem .25rem; } }
+
+.st-zoom { background: #DFF3E6; color: #1E7A45; }
+.st-nolink { background: #FDECEA; color: #B3261E; }
