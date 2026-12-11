@@ -13,7 +13,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,700&family=Karla:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/dialogue/css/dialogue.css?v=10">
+<link rel="stylesheet" href="/dialogue/css/dialogue.css?v=11">
 </head>
 <body>
 
@@ -63,6 +63,42 @@
         <span class="dot"></span> <span data-i18n="hero.hosted">Hosted from Kumba, South West Region, Cameroon</span>
       </figcaption>
     </figure>
+  </div>
+</section>
+
+<!-- ============ FEATURED NEXT DIALOGUE ============ -->
+<section class="featured" id="featured" hidden>
+  <div class="container">
+    <article class="feat-card">
+      <div class="feat-main">
+        <span class="feat-badge"><i></i> <span id="featBadge" data-i18n="feat.badge">Next live dialogue</span></span>
+        <h2 id="featTitle"></h2>
+        <p class="feat-theme" id="featTheme" hidden></p>
+        <dl class="feat-facts">
+          <div><dt data-i18n="feat.date">Date</dt><dd id="featDate"></dd></div>
+          <div><dt data-i18n="feat.time">Time</dt><dd id="featTime"></dd></div>
+          <div><dt data-i18n="feat.duration">Duration</dt><dd id="featDur"></dd></div>
+          <div><dt data-i18n="feat.platform">Platform</dt><dd>Zoom</dd></div>
+        </dl>
+        <p class="feat-invite"><span data-i18n="feat.invite">Children from around the world are invited to participate in this exciting international dialogue.</span> <strong data-i18n="feat.voice">Let's give children a voice in building a more peaceful world!</strong></p>
+      </div>
+      <aside class="feat-side">
+        <div class="feat-count" id="featCount" aria-live="off">
+          <div><b id="cdD">–</b><span data-i18n="feat.days">days</span></div>
+          <div><b id="cdH">–</b><span data-i18n="feat.hours">hours</span></div>
+          <div><b id="cdM">–</b><span data-i18n="feat.mins">min</span></div>
+        </div>
+        <p class="feat-get" data-i18n="feat.get">Get the meeting link</p>
+        <div class="feat-ctas" id="featOut">
+          <a href="#join" class="btn btn-gold btn-block" data-i18n="feat.cta.create">Create a free account</a>
+          <a href="/dialogue/join.html#login" class="btn btn-ghost-light btn-block" data-i18n="feat.cta.login">I have an account: Log in</a>
+        </div>
+        <div class="feat-ctas" id="featIn" hidden>
+          <a href="/dialogue/room.html" class="btn btn-gold btn-block" data-i18n="feat.loggedin">Go to your dialogue page</a>
+        </div>
+        <p class="feat-note" data-i18n="feat.note">The Zoom link appears on your dialogue page 15 minutes before the start.</p>
+      </aside>
+    </article>
   </div>
 </section>
 
@@ -297,9 +333,9 @@
 <script src="https://cdn.jsdelivr.net/npm/d3-array@3"></script>
 <script src="https://cdn.jsdelivr.net/npm/d3-geo@3"></script>
 <script src="https://cdn.jsdelivr.net/npm/topojson-client@3"></script>
-<script src="/dialogue/js/i18n.js?v=2"></script>
+<script src="/dialogue/js/i18n.js?v=3"></script>
 <script src="/js/supabase-config.js"></script>
-<script src="/dialogue/js/dialogue.js?v=4"></script>
+<script src="/dialogue/js/dialogue.js?v=6"></script>
 <script src="/dialogue/js/account.js?v=3"></script>
 </body>
 </html>

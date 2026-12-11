@@ -130,6 +130,61 @@ function renderEvents() {
   }).join("");
 }
 
+// ---------- Featured next dialogue (top of the page) ----------
+let FEATURED = null;
+
+async function fetchFeatured() {
+  if (!db) return null;
+  const since = new Date(Date.now() - 6 * 3600 * 1000).toISOString();   // include one that may be running now
+  const { data, error } = await db.from("dialogue_events")
+    .select("id, title, description, starts_at, duration_min")
+    .gte("starts_at", since).order("starts_at").limit(5);
+  if (error || !data) return null;
+  const now = Date.now();
+  return data.find((e) => new Date(e.starts_at).getTime() + (e.duration_min || 60) * 60000 > now) || null;
+}
+
+function renderFeatured() {
+  const sec = $("featured");
+  if (!FEATURED) { sec.hidden = true; return; }
+  const ev = FEATURED, start = new Date(ev.starts_at), dur = ev.duration_min || 60;
+  const end = start.getTime() + dur * 60000, opens = start.getTime() - 15 * 60000, now = Date.now();
+  if (now >= end) { sec.hidden = true; return; }
+
+  const h12 = (o) => (o.hour && /^en/.test(LOC() || "en") ? { ...o, hour12: true } : o);   // English: 3:00 PM like the announcements
+  const camT = (o) => new Intl.DateTimeFormat(LOC(), h12({ ...o, timeZone: "Africa/Douala" })).format(start);
+  const locT = (o) => new Intl.DateTimeFormat(LOC(), h12(o)).format(start);
+  const sameZone = camT({ hour: "2-digit", minute: "2-digit", day: "numeric" }) === locT({ hour: "2-digit", minute: "2-digit", day: "numeric" });
+
+  $("featTitle").textContent = ev.title;
+  const theme = $("featTheme");
+  if (ev.description) { theme.hidden = false; theme.textContent = `${T("feat.theme")}: ${ev.description}`; } else theme.hidden = true;
+  $("featDate").textContent = camT({ weekday: "long", day: "numeric", month: "long", year: "numeric" });
+  $("featTime").innerHTML = `${esc(camT({ hour: "numeric", minute: "2-digit" }))} ${esc(T("ev.camtime"))}` +
+    (sameZone ? "" : `<small>${esc(locT({ weekday: "short", hour: "numeric", minute: "2-digit" }))} ${esc(T("ev.yourtime"))}</small>`);
+  $("featDur").textContent = `${dur} ${T("feat.minutes")}`;
+
+  const live = now >= opens;
+  sec.querySelector(".feat-card").classList.toggle("is-live", live);
+  $("featBadge").textContent = T(live ? "feat.live" : "feat.badge");
+  $("featCount").hidden = live;
+  if (!live) {
+    const left = Math.max(0, start.getTime() - now);
+    $("cdD").textContent = Math.floor(left / 86400000);
+    $("cdH").textContent = Math.floor((left % 86400000) / 3600000);
+    $("cdM").textContent = Math.floor((left % 3600000) / 60000);
+  }
+  sec.hidden = false;
+}
+
+async function featuredLoginState() {
+  try {
+    const { data } = await db.auth.getSession();
+    const inn = !!(data && data.session);
+    $("featIn").hidden = !inn; $("featOut").hidden = inn;
+  } catch (e) { /* stay on the logged-out buttons */ }
+}
+
 // ---------- Boot ----------
 (async () => {
   COUNTRIES = await loadCountries();
@@ -137,10 +192,15 @@ function renderEvents() {
   drawMap(COUNTRIES);
   EVENTS = await fetchEvents();
   renderEvents();
+  FEATURED = await fetchFeatured();
+  renderFeatured();
+  if (db) featuredLoginState();
+  setInterval(renderFeatured, 30000);   // keep the countdown and "Happening now" up to date
 })();
 
 // Re-draw text made by this script when the language changes
 document.addEventListener("cypo:lang", () => {
   if (COUNTRIES.length) renderCountryList(COUNTRIES);
   renderEvents();
+  renderFeatured();
 });
