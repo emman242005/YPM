@@ -185,6 +185,22 @@ async function featuredLoginState() {
   } catch (e) { /* stay on the logged-out buttons */ }
 }
 
+// ---------- Hero video: sound button, respect "reduce motion" ----------
+(function () {
+  const v = $("heroVideo"), btn = $("videoSound");
+  if (!v || !btn) return;
+  if (window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    v.removeAttribute("autoplay"); v.pause(); v.controls = true;   // let them press play themselves
+  }
+  btn.addEventListener("click", () => {
+    const on = v.muted;              // currently muted -> turn sound on
+    v.muted = !on;
+    if (on) { v.volume = 1; v.play().catch(() => {}); }
+    btn.setAttribute("aria-pressed", String(on));
+    btn.setAttribute("aria-label", on ? "Turn sound off" : "Turn sound on");
+  });
+})();
+
 // ---------- Boot ----------
 (async () => {
   COUNTRIES = await loadCountries();

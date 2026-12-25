@@ -434,3 +434,18 @@ h2 { font-size: clamp(1.9rem, 3.4vw, 2.7rem); }
 /* Long email/links in the contact list wrap instead of widening small phones */
 .identity-grid > * { min-width: 0; }
 .contact-list li > span:last-child, .contact-list a { min-width: 0; overflow-wrap: anywhere; }
+
+/* ---------- Hero video (replaces the photo) ---------- */
+.hero-video .video-frame { position: relative; border-radius: var(--r-lg); overflow: hidden; box-shadow: var(--shadow); background: #000; aspect-ratio: 16 / 9; }
+.hero-video video { display: block; width: 100%; height: 100%; object-fit: cover; }
+.hero-video::after { inset: 1.2rem -1.2rem auto 1.2rem; aspect-ratio: 16 / 9; height: auto; }
+.hero-video figcaption { position: static; margin-top: 1.1rem; display: inline-flex; box-shadow: none; border: 1px solid var(--line); }
+.video-sound { position: absolute; right: .8rem; bottom: .8rem; width: 44px; height: 44px; border-radius: 50%; border: 0; cursor: pointer; display: grid; place-items: center; background: rgba(18, 37, 63, .78); color: #fff; backdrop-filter: blur(4px); transition: background .2s, transform .2s; }
+.video-sound:hover { background: var(--navy); transform: scale(1.06); }
+.video-sound:focus-visible { outline: 3px solid var(--gold); outline-offset: 2px; }
+.video-sound svg { width: 22px; height: 22px; fill: currentColor; }
+.video-sound .ic-on { display: none; }
+.video-sound[aria-pressed="true"] .ic-on { display: block; }
+.video-sound[aria-pressed="true"] .ic-off { display: none; }
+@media (max-width: 980px) { .hero-video { max-width: 640px; } }
+@media (max-width: 600px) { .hero-video figcaption { font-size: .82rem; } }
