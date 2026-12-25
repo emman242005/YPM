@@ -559,3 +559,13 @@ h2 { font-size: clamp(1.9rem, 3.4vw, 2.7rem); }
 .promise-cta-inner h2 { font-size: 1.6rem; margin-bottom: .35rem; }
 .promise-cta-inner p { color: var(--text-soft); margin-bottom: 1rem; }
 @media (max-width: 600px) { .promise-cta-inner { flex-direction: column; text-align: center; padding: 1.6rem 1.3rem; } .promise-cta-inner .btn { width: 100%; } }
+
+/* Sign-up consents */
+.consent { border: 1.5px solid #E4DED2; border-radius: var(--r-sm, 12px); padding: 1rem 1.1rem .3rem; margin: .4rem 0 1rem; min-width: 0; background: #FCFAF6; }
+.consent legend { font-weight: 700; color: var(--navy-dark); padding: 0 .4rem; font-size: .95rem; }
+.consent p { font-size: .9rem; color: var(--text-soft); margin: .2rem 0 .7rem; }
+.consent .check { margin: 0 0 .7rem; color: var(--text); font-weight: 600; }
+.consent .check input[type=radio] { accent-color: var(--navy); }
+.consent.invalid { border-color: #B3261E; background: #FDECEA; }
+.consent.invalid .check span, .consent .check.invalid span { color: #B3261E; }
+.consent-note { font-size: .88rem; color: var(--text-soft); background: #F3F0E8; border-left: 3px solid var(--gold); padding: .7rem .9rem; border-radius: 6px; margin: 0 0 1.2rem; }

@@ -29,6 +29,10 @@
   // ---------- CREATE ACCOUNT ----------
   const signupForm = $("signupForm");
   if (signupForm) {
+    signupForm.querySelectorAll('input[name="photo_consent"]').forEach((r) =>
+      r.addEventListener("change", () => r.closest(".consent").classList.remove("invalid")));
+    signupForm.querySelectorAll('.check input[type="checkbox"]').forEach((c) =>
+      c.addEventListener("change", () => { if (c.checked) c.closest(".check").classList.remove("invalid"); }));
     signupForm.addEventListener("submit", async (e) => {
       e.preventDefault();
       const f = signupForm, note = $("signupNote"), btn = f.querySelector("button[type=submit]");
@@ -51,11 +55,15 @@
       bad = markInvalid(f, "role", !v.role) || bad;
       if (f.child_age) bad = markInvalid(f, "child_age", v.child_age !== null && (v.child_age < 2 || v.child_age > 18)) || bad;
       if (f.children_count) bad = markInvalid(f, "children_count", !(v.children_count >= 1 && v.children_count <= 500)) || bad;
-      bad = markInvalid(f, "agree", !f.agree.checked) || bad;
+      bad = markInvalid(f, "parent_consent", !f.parent_consent.checked) || bad;
+      const photo = f.querySelector('input[name="photo_consent"]:checked');
+      const photoBox = f.querySelector('input[name="photo_consent"]').closest(".consent");
+      photoBox.classList.toggle("invalid", !photo); if (!photo) bad = true;
       if (bad) return setNote(note, T("msg.check"), "err");
 
       btn.disabled = true; setNote(note, T("msg.creating"));
-      const profile = { full_name: v.full_name, country: v.country, role: v.role, child_name: v.child_name || null, child_age: v.child_age, children_count: v.children_count || 1 };
+      const profile = { full_name: v.full_name, country: v.country, role: v.role, child_name: v.child_name || null, child_age: v.child_age, children_count: v.children_count || 1,
+        parent_consent: true, photo_consent: photo.value === "yes", consent_at: new Date().toISOString() };
 
       const { data, error } = await supabaseClient.auth.signUp({
         email: v.email,

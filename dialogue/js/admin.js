@@ -255,7 +255,7 @@ $("countryRows").addEventListener("click", async (e) => {
 // ---------- participants ----------
 async function loadPeople() {
   const { data, error } = await db.from("dialogue_participants")
-    .select("id, full_name, email, country, role, child_name, child_age, children_count, created_at").order("created_at", { ascending: false });
+    .select("id, full_name, email, country, role, child_name, child_age, children_count, parent_consent, photo_consent, consent_at, created_at").order("created_at", { ascending: false });
   if (error) { console.error(error); toast("Could not load participants: " + error.message, true); return; }
   people = data || [];
   $("stPeople").textContent = people.length;
@@ -272,10 +272,11 @@ function renderPeople() {
       <td>${esc(p.country)}</td>
       <td>${esc(ROLES[p.role] || p.role)}</td>
       <td class="nowrap"><b>${p.children_count || 1}</b></td>
+      <td class="nowrap">${p.photo_consent === true ? '<span class="badge st-zoom">Yes</span>' : p.photo_consent === false ? '<span class="badge st-nolink">No</span>' : '<span class="muted">Not asked</span>'}</td>
       <td>${p.child_name ? esc(p.child_name) + (p.child_age ? ` (${p.child_age})` : "") : '<span class="muted">—</span>'}</td>
       <td class="nowrap">${esc(dayLabel(p.created_at))}</td>
       <td class="row-actions"><button type="button" data-act="delete" data-id="${p.id}" class="danger">Remove</button></td>
-    </tr>`).join("") : `<tr><td colspan="8" class="muted">${people.length ? "No matches." : "No participant accounts yet."}</td></tr>`;
+    </tr>`).join("") : `<tr><td colspan="9" class="muted">${people.length ? "No matches." : "No participant accounts yet."}</td></tr>`;
 }
 $("pSearch").addEventListener("input", renderPeople);
 
@@ -290,8 +291,8 @@ $("peopleRows").addEventListener("click", async (e) => {
 });
 
 $("pExport").addEventListener("click", () => {
-  const head = ["Name", "Email", "Country", "Role", "Children", "Child name", "Child age", "Joined"];
-  const rows = people.map((p) => [p.full_name, p.email, p.country, ROLES[p.role] || p.role, p.children_count || 1, p.child_name || "", p.child_age || "", dayLabel(p.created_at)]);
+  const head = ["Name", "Email", "Country", "Role", "Children", "Parent consent", "Photo consent", "Child name", "Child age", "Joined"];
+  const rows = people.map((p) => [p.full_name, p.email, p.country, ROLES[p.role] || p.role, p.children_count || 1, p.parent_consent === true ? "Yes" : "Not asked", p.photo_consent === true ? "Yes" : p.photo_consent === false ? "No" : "Not asked", p.child_name || "", p.child_age || "", dayLabel(p.created_at)]);
   const csv = [head, ...rows].map((r) => r.map((x) => `"${String(x).replace(/"/g, '""')}"`).join(",")).join("\r\n");
   const a = document.createElement("a");
   a.href = URL.createObjectURL(new Blob(["﻿" + csv], { type: "text/csv;charset=utf-8" }));

@@ -25,7 +25,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,700&family=Karla:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/dialogue/css/dialogue.css?v=21">
+<link rel="stylesheet" href="/dialogue/css/dialogue.css?v=23">
 </head>
 <body>
 
@@ -200,10 +200,18 @@
         <input id="sKids" name="children_count" type="number" min="1" max="500" step="1" value="1" inputmode="numeric" required>
         <small class="field-hint" data-i18n="form.children.hint">Parents: usually 1 or 2. Schools: the number of pupils taking part.</small>
       </div>
-      <label class="check">
-        <input type="checkbox" name="agree">
-        <span data-i18n="form.agree">Children join with an adult. We may screenshot or record parts of the dialogue for reports — no names, only with written consent.</span>
-      </label>
+      <fieldset class="consent" id="sConsParent">
+        <legend data-i18n="cons.parent.h">Parent/Guardian Consent</legend>
+        <p data-i18n="cons.parent.p">I confirm that I am the child's parent or legal guardian and give permission for my child to participate in the CYPO Global Children Peace Dialogue.</p>
+        <label class="check"><input type="checkbox" name="parent_consent"><span data-i18n="cons.parent.ok">I agree and give my consent.</span></label>
+      </fieldset>
+      <fieldset class="consent" id="sConsPhoto">
+        <legend data-i18n="cons.photo.h">Consent for Photos and Reporting</legend>
+        <p data-i18n="cons.photo.p">I give CYPO permission to use my child's photos, screenshots, recordings or contributions for programme documentation and reporting.</p>
+        <label class="check"><input type="radio" name="photo_consent" value="yes"><span data-i18n="cons.photo.yes">YES, I agree.</span></label>
+        <label class="check"><input type="radio" name="photo_consent" value="no"><span data-i18n="cons.photo.no">NO, I do not agree.</span></label>
+      </fieldset>
+      <p class="consent-note" data-i18n="cons.school">Schools will receive parental consent forms for parents/guardians to complete and sign before children participate.</p>
       <button type="submit" class="btn btn-navy btn-block" data-i18n="form.submit">Create my account</button>
       <p class="form-note" id="signupNote" role="status" aria-live="polite"></p>
     </form>
@@ -389,10 +397,10 @@
 <script src="https://cdn.jsdelivr.net/npm/d3-array@3"></script>
 <script src="https://cdn.jsdelivr.net/npm/d3-geo@3"></script>
 <script src="https://cdn.jsdelivr.net/npm/topojson-client@3"></script>
-<script src="/dialogue/js/i18n.js?v=11"></script>
+<script src="/dialogue/js/i18n.js?v=13"></script>
 <script src="/js/supabase-config.js"></script>
 <script src="/dialogue/js/dialogue.js?v=9"></script>
 <script src="/dialogue/js/countries.js?v=1"></script>
-<script src="/dialogue/js/account.js?v=5"></script>
+<script src="/dialogue/js/account.js?v=7"></script>
 </body>
 </html>
