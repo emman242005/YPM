@@ -234,7 +234,11 @@ async function loadChildren() {
 })();
 
 // Re-draw text made by this script when the language changes
+function setFeedbackLabel() { const fb = $("feedbackLink"); if (fb) fb.setAttribute("aria-label", T("fb.aria")); }
+setFeedbackLabel();
+
 document.addEventListener("cypo:lang", () => {
+  setFeedbackLabel();
   if (COUNTRIES.length) renderCountryList(COUNTRIES);
   renderEvents();
   renderFeatured();

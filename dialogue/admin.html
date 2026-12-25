@@ -9,8 +9,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,700&family=Karla:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/dialogue/css/dialogue.css?v=16">
-<link rel="stylesheet" href="/dialogue/css/admin.css?v=4">
+<link rel="stylesheet" href="/dialogue/css/dialogue.css?v=18">
+<link rel="stylesheet" href="/dialogue/css/admin.css?v=5">
 </head>
 <body class="dash-page admin-page">
 
@@ -47,6 +47,7 @@
       <a href="#sessions" data-tab="sessions" class="on">Sessions</a>
       <a href="#countries" data-tab="countries">Countries</a>
       <a href="#participants" data-tab="participants">Participants</a>
+      <a href="#feedback" data-tab="feedback">Feedback</a>
       <a href="/dialogue/" target="_blank" rel="noopener">View public page ↗</a>
       <button type="button" data-logout>Log out</button>
     </nav>
@@ -152,6 +153,29 @@
       </div>
     </section>
 
+    <!-- ---------- FEEDBACK ---------- -->
+    <section class="tab" data-panel="feedback" hidden>
+      <div class="card">
+        <div class="card-head">
+          <h3>Parent &amp; teacher feedback <span class="muted small" id="fbCount"></span></h3>
+          <div class="card-tools">
+            <a href="/dialogue/feedback.html" target="_blank" rel="noopener" class="btn btn-ghost btn-sm">Open the form ↗</a>
+            <button type="button" class="btn btn-ghost btn-sm" id="fbExport">Export CSV</button>
+          </div>
+        </div>
+        <div class="fb-summary" id="fbSummary"><p class="muted">Loading…</p></div>
+      </div>
+      <div class="card">
+        <h3>All responses</h3>
+        <div class="table-wrap">
+          <table class="adm-table">
+            <thead><tr><th>Date</th><th>Country</th><th>Role</th><th>Q1</th><th>Q2</th><th>Q3</th><th>Q4</th><th>Q5</th></tr></thead>
+            <tbody id="fbRows"><tr><td colspan="8" class="muted">Loading…</td></tr></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
     <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
   </main>
 </div>
@@ -160,7 +184,7 @@
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="/js/supabase-config.js"></script>
-<script src="/dialogue/js/admin.js?v=3"></script>
+<script src="/dialogue/js/admin.js?v=4"></script>
 <script src="/dialogue/js/menu.js?v=1"></script>
 </body>
 </html>

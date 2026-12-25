@@ -39,10 +39,10 @@ function show(view) {
 }
 
 function showTab(name) {
-  if (!["sessions", "countries", "participants"].includes(name)) name = "sessions";
+  if (!["sessions", "countries", "participants", "feedback"].includes(name)) name = "sessions";
   document.querySelectorAll(".dash-side [data-tab]").forEach((a) => a.classList.toggle("on", a.dataset.tab === name));
   document.querySelectorAll(".tab").forEach((p) => (p.hidden = p.dataset.panel !== name));
-  $("admTitle").textContent = { sessions: "Sessions", countries: "Countries", participants: "Participants" }[name];
+  $("admTitle").textContent = { sessions: "Sessions", countries: "Countries", participants: "Participants", feedback: "Feedback" }[name];
 }
 document.querySelectorAll(".dash-side [data-tab]").forEach((a) => a.addEventListener("click", (e) => {
   e.preventDefault(); history.replaceState(null, "", "#" + a.dataset.tab); showTab(a.dataset.tab);
@@ -59,7 +59,7 @@ async function boot() {
   show("appView");
   showTab(location.hash.slice(1));
   fillCountryPicker();
-  await Promise.all([loadSessions(), loadCountries(), loadPeople()]);
+  await Promise.all([loadSessions(), loadCountries(), loadPeople(), loadFeedback()]);
 }
 
 $("admLoginForm").addEventListener("submit", async (e) => {
@@ -298,5 +298,60 @@ $("pExport").addEventListener("click", () => {
   a.download = `cypo-dialogue-participants-${new Date().toISOString().slice(0, 10)}.csv`;
   a.click();
 });
+
+// ---------- feedback ----------
+const FB_Q = [
+  ["q1_talked", "1. Did your child talk with you about the dialogue afterwards?", { "yes": "Yes", "a-little": "A little", "no": "No" }],
+  ["q2_interest", "2. Since the dialogue, has your child shown interest in talking to children from other countries again?", { "yes": "Yes", "not-sure": "Not sure", "no": "No" }],
+  ["q3_peace_asked", "3. Since the dialogue, has your child said or asked anything about what peace means?", { "yes": "Yes", "not-sure": "Not sure", "no": "No" }],
+  ["q4_understands", "4. Does your child seem to understand a little more about what peace means and what they can do to make peace?", { "yes": "Yes", "not-sure": "Not sure", "no": "No" }],
+  ["q5_recommend", "5. Would you recommend the dialogue to another parent or school, and join the next session?", { "yes": "Yes", "maybe": "Maybe", "no": "No" }],
+];
+const FB_ROLES = { parent: "Parent", guardian: "Guardian", teacher: "Teacher", "school-admin": "School administrator" };
+let feedback = [];
+
+async function loadFeedback() {
+  const { data, error } = await db.from("dialogue_feedback")
+    .select("id, created_at, country, respondent_role, q1_talked, q2_interest, q3_peace_asked, q4_understands, q5_recommend")
+    .order("created_at", { ascending: false });
+  if (error) { console.error(error); $("fbSummary").innerHTML = `<p class="muted">Could not load feedback: ${esc(error.message)}</p>`; return; }
+  feedback = data || [];
+  renderFeedback();
+}
+
+function renderFeedback() {
+  const n = feedback.length;
+  $("fbCount").textContent = n ? `· ${n} response${n === 1 ? "" : "s"}` : "";
+  if (!n) {
+    $("fbSummary").innerHTML = `<p class="muted">No feedback yet. After the dialogue, parents and teachers can send it from the button at the bottom of the dialogue page.</p>`;
+    $("fbRows").innerHTML = `<tr><td colspan="8" class="muted">No responses yet.</td></tr>`;
+    return;
+  }
+  $("fbSummary").innerHTML = FB_Q.map(([key, label, opts]) => {
+    const bars = Object.entries(opts).map(([v, name]) => {
+      const c = feedback.filter((f) => f[key] === v).length, pct = Math.round((c / n) * 100);
+      return `<div class="fb-bar"><span class="fb-bar-name">${name}</span><span class="fb-bar-track"><span class="fb-bar-fill fb-${v}" style="width:${pct}%"></span></span><span class="fb-bar-val">${c} · ${pct}%</span></div>`;
+    }).join("");
+    return `<div class="fb-qsum"><p class="fb-qtext">${esc(label)}</p>${bars}</div>`;
+  }).join("");
+  const short = (key, v) => (FB_Q.find((q) => q[0] === key)[2][v] || v);
+  $("fbRows").innerHTML = feedback.map((f) => `<tr>
+      <td class="nowrap">${esc(dayLabel(f.created_at))}</td>
+      <td>${esc(f.country)}</td>
+      <td>${esc(FB_ROLES[f.respondent_role] || f.respondent_role)}</td>
+      ${FB_Q.map(([k]) => `<td class="nowrap">${esc(short(k, f[k]))}</td>`).join("")}
+    </tr>`).join("");
+}
+
+$("fbExport").addEventListener("click", () => {
+  const head = ["Date", "Country", "You are", ...FB_Q.map((q) => q[1])];
+  const rows = feedback.map((f) => [dayLabel(f.created_at), f.country, FB_ROLES[f.respondent_role] || f.respondent_role, ...FB_Q.map(([k, , o]) => o[f[k]] || f[k])]);
+  const csv = [head, ...rows].map((r) => r.map((x) => `"${String(x).replace(/"/g, '""')}"`).join(",")).join("\r\n");
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(new Blob(["\ufeff" + csv], { type: "text/csv;charset=utf-8" }));
+  a.download = `cypo-dialogue-feedback-${new Date().toISOString().slice(0, 10)}.csv`;
+  a.click();
+});
+
 
 boot();
