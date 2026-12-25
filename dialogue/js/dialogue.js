@@ -201,6 +201,23 @@ async function featuredLoginState() {
   });
 })();
 
+// ---------- Live count of registered children (total only, no personal data) ----------
+let CHILDREN = null;
+function renderChildren() {
+  const box = $("liveCount");
+  if (!box || CHILDREN === null) return;
+  $("lcNum").textContent = new Intl.NumberFormat(LOC()).format(CHILDREN);
+  $("lcLabel").textContent = T(CHILDREN === 1 ? "count.one" : "count.many");
+  box.hidden = false;
+}
+async function loadChildren() {
+  if (!db) return;
+  const { data, error } = await db.rpc("get_dialogue_children_count");
+  if (error || typeof data !== "number") return;   // keep it hidden if the count can't be read
+  CHILDREN = data;
+  renderChildren();
+}
+
 // ---------- Boot ----------
 (async () => {
   COUNTRIES = await loadCountries();
@@ -212,6 +229,8 @@ async function featuredLoginState() {
   renderFeatured();
   if (db) featuredLoginState();
   setInterval(renderFeatured, 30000);   // keep the countdown and "Happening now" up to date
+  loadChildren();
+  setInterval(loadChildren, 60000);     // the counter refreshes every minute
 })();
 
 // Re-draw text made by this script when the language changes
@@ -219,4 +238,5 @@ document.addEventListener("cypo:lang", () => {
   if (COUNTRIES.length) renderCountryList(COUNTRIES);
   renderEvents();
   renderFeatured();
+  renderChildren();
 });

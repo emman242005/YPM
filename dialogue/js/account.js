@@ -40,6 +40,7 @@
         role: f.role.value,
         child_name: f.child_name ? f.child_name.value.trim() : "",
         child_age: f.child_age && f.child_age.value ? parseInt(f.child_age.value, 10) : null,
+        children_count: f.children_count ? parseInt(f.children_count.value, 10) : 1,
       };
 
       let bad = false;
@@ -49,11 +50,12 @@
       bad = markInvalid(f, "country", !v.country) || bad;
       bad = markInvalid(f, "role", !v.role) || bad;
       if (f.child_age) bad = markInvalid(f, "child_age", v.child_age !== null && (v.child_age < 2 || v.child_age > 18)) || bad;
+      if (f.children_count) bad = markInvalid(f, "children_count", !(v.children_count >= 1 && v.children_count <= 500)) || bad;
       bad = markInvalid(f, "agree", !f.agree.checked) || bad;
       if (bad) return setNote(note, T("msg.check"), "err");
 
       btn.disabled = true; setNote(note, T("msg.creating"));
-      const profile = { full_name: v.full_name, country: v.country, role: v.role, child_name: v.child_name || null, child_age: v.child_age };
+      const profile = { full_name: v.full_name, country: v.country, role: v.role, child_name: v.child_name || null, child_age: v.child_age, children_count: v.children_count || 1 };
 
       const { data, error } = await supabaseClient.auth.signUp({
         email: v.email,

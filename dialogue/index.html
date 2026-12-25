@@ -25,7 +25,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,700&family=Karla:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/dialogue/css/dialogue.css?v=15">
+<link rel="stylesheet" href="/dialogue/css/dialogue.css?v=16">
 </head>
 <body>
 
@@ -66,6 +66,10 @@
         <a href="#join" class="btn btn-gold" data-i18n="cta.create">Create a free account</a>
         <a href="/dialogue/join.html#login" class="btn btn-ghost" data-i18n="nav.login">Log in</a>
       </div>
+      <p class="live-count" id="liveCount" hidden aria-live="polite">
+        <span class="lc-badge"><span class="lc-dot" aria-hidden="true"></span><span data-i18n="count.live">Live</span></span>
+        <b id="lcNum">0</b> <span id="lcLabel">children registered</span>
+      </p>
     </div>
     <figure class="hero-photo hero-video">
       <div class="video-frame">
@@ -190,6 +194,11 @@
             <option value="other" data-i18n="role.other">Other</option>
           </select>
         </div>
+      </div>
+      <div class="field">
+        <label for="sKids" data-i18n="form.children">How many children will join?</label>
+        <input id="sKids" name="children_count" type="number" min="1" max="500" step="1" value="1" inputmode="numeric" required>
+        <small class="field-hint" data-i18n="form.children.hint">Parents: usually 1 or 2. Schools: the number of pupils taking part.</small>
       </div>
       <label class="check">
         <input type="checkbox" name="agree">
@@ -351,10 +360,10 @@
 <script src="https://cdn.jsdelivr.net/npm/d3-array@3"></script>
 <script src="https://cdn.jsdelivr.net/npm/d3-geo@3"></script>
 <script src="https://cdn.jsdelivr.net/npm/topojson-client@3"></script>
-<script src="/dialogue/js/i18n.js?v=4"></script>
+<script src="/dialogue/js/i18n.js?v=5"></script>
 <script src="/js/supabase-config.js"></script>
-<script src="/dialogue/js/dialogue.js?v=7"></script>
+<script src="/dialogue/js/dialogue.js?v=8"></script>
 <script src="/dialogue/js/countries.js?v=1"></script>
-<script src="/dialogue/js/account.js?v=4"></script>
+<script src="/dialogue/js/account.js?v=5"></script>
 </body>
 </html>

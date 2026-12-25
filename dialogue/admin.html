@@ -9,8 +9,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,700&family=Karla:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/dialogue/css/dialogue.css?v=14">
-<link rel="stylesheet" href="/dialogue/css/admin.css?v=3">
+<link rel="stylesheet" href="/dialogue/css/dialogue.css?v=16">
+<link rel="stylesheet" href="/dialogue/css/admin.css?v=4">
 </head>
 <body class="dash-page admin-page">
 
@@ -64,6 +64,7 @@
       <div class="stat"><b id="stUpcoming">–</b><span>upcoming sessions</span></div>
       <div class="stat"><b id="stCountries">–</b><span>countries on the map</span></div>
       <div class="stat"><b id="stPeople">–</b><span>participant accounts</span></div>
+      <div class="stat"><b id="stKids">–</b><span>children registered</span></div>
     </div>
 
     <!-- ---------- SESSIONS ---------- -->
@@ -144,8 +145,8 @@
         </div>
         <div class="table-wrap">
           <table class="adm-table">
-            <thead><tr><th>Name</th><th>Email</th><th>Country</th><th>Role</th><th>Child</th><th>Joined</th><th></th></tr></thead>
-            <tbody id="peopleRows"><tr><td colspan="7" class="muted">Loading…</td></tr></tbody>
+            <thead><tr><th>Name</th><th>Email</th><th>Country</th><th>Role</th><th>Children</th><th>Child name</th><th>Joined</th><th></th></tr></thead>
+            <tbody id="peopleRows"><tr><td colspan="8" class="muted">Loading…</td></tr></tbody>
           </table>
         </div>
       </div>
@@ -159,7 +160,7 @@
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="/js/supabase-config.js"></script>
-<script src="/dialogue/js/admin.js?v=2"></script>
+<script src="/dialogue/js/admin.js?v=3"></script>
 <script src="/dialogue/js/menu.js?v=1"></script>
 </body>
 </html>

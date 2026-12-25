@@ -42,7 +42,7 @@ async function loadProfile(user) {
   // 3. Signed up but the profile row is missing (e.g. confirmed email later): rebuild it
   const m = user.user_metadata || {};
   if (m.full_name) {
-    const row = { id: user.id, email: user.email, full_name: m.full_name, country: m.country || "Unknown", role: m.role || "other", child_name: m.child_name || null, child_age: m.child_age || null };
+    const row = { id: user.id, email: user.email, full_name: m.full_name, country: m.country || "Unknown", role: m.role || "other", child_name: m.child_name || null, child_age: m.child_age || null, children_count: m.children_count || 1 };
     await supabaseClient.from("dialogue_participants").insert(row);
     return { name: row.full_name, role: row.role, country: row.country, child: row.child_name };
   }

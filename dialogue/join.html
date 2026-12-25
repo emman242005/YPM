@@ -24,7 +24,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,700&family=Karla:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/dialogue/css/dialogue.css?v=14">
+<link rel="stylesheet" href="/dialogue/css/dialogue.css?v=16">
 </head>
 <body class="auth-page">
 
@@ -103,6 +103,11 @@
           <input id="sAge" name="child_age" type="number" min="2" max="18" inputmode="numeric">
         </div>
       </div>
+      <div class="field">
+        <label for="sKids" data-i18n="form.children">How many children will join?</label>
+        <input id="sKids" name="children_count" type="number" min="1" max="500" step="1" value="1" inputmode="numeric" required>
+        <small class="field-hint" data-i18n="form.children.hint">Parents: usually 1 or 2. Schools: the number of pupils taking part.</small>
+      </div>
       <label class="check">
         <input type="checkbox" name="agree">
         <span data-i18n="form.agree.long">I am an adult (parent, guardian, teacher or leader). An adult will stay with any child during dialogues, and we will not record or screenshot sessions.</span>
@@ -129,9 +134,9 @@
 </main>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script src="/dialogue/js/i18n.js?v=4"></script>
+<script src="/dialogue/js/i18n.js?v=5"></script>
 <script src="/js/supabase-config.js"></script>
 <script src="/dialogue/js/countries.js?v=1"></script>
-<script src="/dialogue/js/account.js?v=4"></script>
+<script src="/dialogue/js/account.js?v=5"></script>
 </body>
 </html>
